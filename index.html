@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operating Systems Quick Revision</title>
+<!-- seo:start (search engines, link previews and AI assistants; nothing here is shown on the page) -->
+<meta name="description" content="Interactive operating systems revision for SDE-1 to SDE-2: 13 topics on processes, scheduling, deadlock, virtual memory, files, I/O and Linux, 88 interview questions, flashcards and quizzes.">
+<meta name="author" content="Priyanshu Chouhan">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://priynshuchouhn.github.io/os-quick-revision/">
+<meta name="theme-color" content="#1c4fd1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Revision guides by Priyanshu Chouhan">
+<meta property="og:title" content="Operating Systems Quick Revision">
+<meta property="og:description" content="Interactive operating systems revision for SDE-1 to SDE-2: 13 topics on processes, scheduling, deadlock, virtual memory, files, I/O and Linux, 88 interview questions, flashcards and quizzes.">
+<meta property="og:url" content="https://priynshuchouhn.github.io/os-quick-revision/">
+<meta property="og:image" content="https://priynshuchouhn.github.io/os-quick-revision/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Operating Systems Quick Revision: 13 topics, 88 interview Q&amp;As, 9 code samples">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operating Systems Quick Revision">
+<meta name="twitter:description" content="Interactive operating systems revision for SDE-1 to SDE-2: 13 topics on processes, scheduling, deadlock, virtual memory, files, I/O and Linux, 88 interview questions, flashcards and quizzes.">
+<meta name="twitter:image" content="https://priynshuchouhn.github.io/os-quick-revision/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/os-quick-revision/#page","url":"https://priynshuchouhn.github.io/os-quick-revision/","name":"Operating Systems Quick Revision","description":"Interactive operating systems revision for SDE-1 to SDE-2: 13 topics on processes, scheduling, deadlock, virtual memory, files, I/O and Linux, 88 interview questions, flashcards and quizzes.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Revision guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["Operating systems","Processes and threads","Virtual memory","Linux","Interview preparation"],"teaches":["Kernel, Modes & System Calls","Processes","Threads & Multitasking","CPU Scheduling","Talking Between Processes","Mutex, Semaphore & Classic Problems","Deadlock","Memory: Paging & Segmentation","Page Faults & Replacement","File Systems & Disks","Blocking, Non-blocking & epoll","Linux for Debugging","CPU Caches, Numbers & Compiling"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-29","image":"https://priynshuchouhn.github.io/os-quick-revision/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/os-quick-revision/#list"},"relatedLink":["https://priynshuchouhn.github.io/networks-quick-revision/","https://priynshuchouhn.github.io/dbms-quick-revision/","https://priynshuchouhn.github.io/hr-quick-revision/","https://priynshuchouhn.github.io/microservices-quick-revision/","https://priynshuchouhn.github.io/testing-quick-revision/","https://priynshuchouhn.github.io/java-quick-revision/","https://priynshuchouhn.github.io/spring-boot-quick-revision/","https://priynshuchouhn.github.io/hld-quick-revision/","https://priynshuchouhn.github.io/lld-quick-revision/","https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/os-quick-revision/#list","name":"Topics","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kernel, Modes & System Calls","url":"https://priynshuchouhn.github.io/os-quick-revision/#kernel","description":"What the operating system does, and how your program asks it for help."},{"@type":"ListItem","position":2,"name":"Processes","url":"https://priynshuchouhn.github.io/os-quick-revision/#process","description":"States, the control block, fork and exec, zombies and orphans."},{"@type":"ListItem","position":3,"name":"Threads & Multitasking","url":"https://priynshuchouhn.github.io/os-quick-revision/#osthreads","description":"What threads share, kernel and user threads, concurrency and parallelism."},{"@type":"ListItem","position":4,"name":"CPU Scheduling","url":"https://priynshuchouhn.github.io/os-quick-revision/#scheduling","description":"Who runs next, the classic algorithms, and a worked example."},{"@type":"ListItem","position":5,"name":"Talking Between Processes","url":"https://priynshuchouhn.github.io/os-quick-revision/#ipc","description":"Pipes, shared memory, message queues, sockets and signals."},{"@type":"ListItem","position":6,"name":"Mutex, Semaphore & Classic Problems","url":"https://priynshuchouhn.github.io/os-quick-revision/#sync","description":"Protecting shared data, and the puzzles interviewers love."},{"@type":"ListItem","position":7,"name":"Deadlock","url":"https://priynshuchouhn.github.io/os-quick-revision/#osdeadlock","description":"Four conditions, how to break them, and the banker’s algorithm."},{"@type":"ListItem","position":8,"name":"Memory: Paging & Segmentation","url":"https://priynshuchouhn.github.io/os-quick-revision/#paging","description":"Virtual addresses, page tables, TLB and fragmentation."},{"@type":"ListItem","position":9,"name":"Page Faults & Replacement","url":"https://priynshuchouhn.github.io/os-quick-revision/#virtualmem","description":"Demand paging, LRU, Belady’s anomaly and thrashing."},{"@type":"ListItem","position":10,"name":"File Systems & Disks","url":"https://priynshuchouhn.github.io/os-quick-revision/#files","description":"Inodes, links, journaling, and why fsync matters."},{"@type":"ListItem","position":11,"name":"Blocking, Non-blocking & epoll","url":"https://priynshuchouhn.github.io/os-quick-revision/#io","description":"How one thread can serve ten thousand connections."},{"@type":"ListItem","position":12,"name":"Linux for Debugging","url":"https://priynshuchouhn.github.io/os-quick-revision/#linux","description":"The commands to name when they say “the server is slow”."},{"@type":"ListItem","position":13,"name":"CPU Caches, Numbers & Compiling","url":"https://priynshuchouhn.github.io/os-quick-revision/#hardware","description":"Small topics that explain big surprises."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"Operating Systems Quick Revision","item":"https://priynshuchouhn.github.io/os-quick-revision/"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650;750&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #ffffff; --wash: #eef3fb; --line: #d3dcea; --ink: #14203a; --soft: #52607a;
+    --blue: #1c4fd1; --on-blue: #ffffff; --marker: #ffe14d;
+    --easy: #17704a; --medium: #8a5300; --hard: #b3263a;
+    --L: 45%; --on-c: #ffffff; --h: 222;
+    --shadow: 0 1px 2px rgba(20,32,58,.07), 0 6px 16px rgba(20,32,58,.07);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --paper: #10182a; --wash: #0b1220; --line: #2e3c59; --ink: #e8edf7; --soft: #a5b2cb;
+    --blue: #8fb2ff; --on-blue: #10182a; --marker: #f5d53c;
+    --easy: #6fd3a3; --medium: #f0bd6a; --hard: #ff95a2;
+    --L: 66%; --on-c: #10182a;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+         background: var(--wash); color: var(--ink); font: 400 14.5px/1.5 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hue { --c: hsl(var(--h) 62% var(--L)); }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px;
+         background: var(--paper); border-bottom: 1px solid var(--line); z-index: 5; }
+  .brand { cursor: pointer; }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+  .brand h1 mark { background: var(--marker); color: #14203a; padding: 0 .2em; border-radius: 3px; }
+  .brand p { margin: 1px 0 0; color: var(--soft); font-size: 12.5px; }
+  .search { position: relative; flex: 1 1 220px; max-width: 340px; }
+  .search input { width: 100%; padding: 9px 34px 9px 14px; border: 1.5px solid var(--line);
+         border-radius: 999px; background: var(--wash); transition: border-color .15s, box-shadow .15s; }
+  .search input:focus { outline: 0; border-color: var(--blue);
+         box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+  .search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 500 11px var(--mono);
+         color: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; pointer-events: none; }
+  .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+         cursor: pointer; font-weight: 500; white-space: nowrap; text-decoration: none; color: inherit;
+         transition: transform .12s, border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .btn:active { transform: scale(.96); }
+  .btn.primary, .btn.on { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 650; }
+  .btn.icon { width: 38px; padding: 8px 0; text-align: center; }
+  .meters { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .meter { min-width: 118px; font-size: 12px; color: var(--soft); }
+  .meter b { color: var(--ink); font: 700 12px var(--mono); float: right; }
+  .meter i { display: block; clear: both; height: 6px; margin-top: 5px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .meter i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); border-radius: 6px;
+         background: var(--fill, var(--blue)); transition: width .5s cubic-bezier(.2,.8,.3,1); }
+  .best { font: 700 12px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+
+  /* ---------- layout ---------- */
+  .shell { flex: 1; min-height: 0; display: flex; }
+  #side { flex: none; width: 250px; overflow: auto; padding: 14px 10px 30px; background: var(--paper); border-right: 1px solid var(--line); }
+  #side a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; color: inherit;
+            text-decoration: none; font-weight: 500; }
+  #side a:hover { background: var(--wash); }
+  #side a.on { background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--paper)); font-weight: 650; }
+  #side .no { flex: none; width: 26px; height: 22px; display: grid; place-items: center; border-radius: 7px;
+              font: 700 11px var(--mono); background: var(--c, var(--ink)); color: var(--on-c); }
+  #side a.plain .no { background: var(--wash); color: var(--soft); }
+  #side .tk { margin-left: auto; color: var(--easy); font-weight: 700; visibility: hidden; }
+  #side a.done .tk { visibility: visible; }
+  #side hr { border: 0; border-top: 1px solid var(--line); margin: 8px 6px; }
+  #stage { flex: 1; min-width: 0; overflow: auto; overflow-anchor: none; padding: 22px 28px 80px;
+           background: radial-gradient(circle, var(--line) 1.1px, transparent 1.3px) 0 0 / 22px 22px local, var(--wash); }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .tip { margin: 0 0 16px; color: var(--soft); font-size: 13.5px; }
+  .tip b { color: var(--ink); font-weight: 650; }
+  h2.view { margin: 0 0 4px; font-size: 24px; font-weight: 750; letter-spacing: -.01em; }
+
+  /* ---------- home grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
+  .tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 14px 14px 16px;
+          border-radius: 16px; background: var(--c); color: var(--on-c); text-decoration: none; overflow: hidden;
+          box-shadow: var(--shadow); transition: transform .14s, box-shadow .14s; animation: pop .32s cubic-bezier(.2,.8,.3,1) both;
+          animation-delay: calc(var(--i) * 18ms); }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent), var(--shadow); }
+  .tile:active { transform: scale(.98); }
+  .tile .no { font: 700 11px var(--mono); opacity: .75; }
+  .tile .t { font-size: 17px; font-weight: 750; line-height: 1.2; padding-right: 26px; }
+  .tile .gist { font-size: 12.5px; line-height: 1.35; opacity: .9; flex: 1; }
+  .tile .meta { font: 500 11px var(--mono); opacity: .85; }
+  .tile.done { background: color-mix(in srgb, var(--c) 72%, var(--paper)); }
+  .tick { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+          border: 2px solid color-mix(in srgb, var(--on-c) 55%, transparent); background: transparent; color: transparent;
+          cursor: pointer; font: 700 13px/1 var(--sans); transition: transform .15s, background .15s; z-index: 1; }
+  .tick:hover { transform: scale(1.15); color: var(--on-c); }
+  .done > .tick { background: var(--on-c); border-color: var(--on-c); color: var(--c); }
+
+  /* ---------- topic page ---------- */
+  .back { display: none; }
+  .hero { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; padding: 20px 22px;
+          border-radius: 20px; background: var(--c); color: var(--on-c); box-shadow: var(--shadow); }
+  .hero .txt { flex: 1 1 320px; min-width: 0; }
+  .hero .no { font: 700 12px var(--mono); opacity: .8; letter-spacing: .06em; text-transform: uppercase; }
+  .hero h2 { margin: 2px 0 6px; font-size: 30px; font-weight: 750; line-height: 1.1; letter-spacing: -.015em; }
+  .hero p { margin: 0; font-size: 15px; opacity: .95; max-width: 56ch; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .btn { background: color-mix(in srgb, var(--on-c) 14%, transparent); border-color: transparent; color: var(--on-c); font-weight: 650; }
+  .hero .btn:hover { background: color-mix(in srgb, var(--on-c) 24%, transparent); }
+  .hero .btn.is { background: var(--on-c); color: var(--c); }
+  .chips { position: sticky; top: -22px; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+           margin: 12px -6px 0; padding: 8px 6px; background: color-mix(in srgb, var(--wash) 88%, transparent); backdrop-filter: blur(6px); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+           cursor: pointer; font-size: 13px; font-weight: 500; transition: background .15s, border-color .15s; }
+  .chips button:hover { border-color: var(--c); }
+  .chips button.on { background: var(--c); border-color: var(--c); color: var(--on-c); font-weight: 650; }
+  .sec { margin-top: 12px; padding: 18px 20px 20px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line);
+         scroll-margin-top: 44px; transition: box-shadow .3s; }
+  .sec.flash { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); }
+  .sec > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; font-weight: 750; }
+  .sec > h3 span { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px;
+         font: 700 11px var(--mono); background: color-mix(in srgb, var(--c) 16%, var(--paper)); color: var(--c); }
+  .sec h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 750; }
+  .sec p { margin: 0 0 10px; }
+  .sec > :last-child, .pat > :last-child { margin-bottom: 0; }
+  .sec ul, .sec ol { margin: 0 0 10px; padding-left: 22px; }
+  .sec li { margin: 3px 0; }
+  .sec li::marker { color: var(--c); font-weight: 700; }
+  .sec code, .hit code { font: 500 .9em var(--mono); padding: 1px 5px; border-radius: 6px; background: var(--wash); border: 1px solid var(--line); }
+  .note { padding: 10px 14px; border-radius: 12px; border-left: 4px solid var(--marker); background: color-mix(in srgb, var(--marker) 16%, var(--paper)); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-radius: 999px;
+         background: var(--wash); border: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+
+  .nav2 { display: flex; gap: 10px; margin-top: 16px; }
+  .nav2 a { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--paper);
+         border: 1.5px solid var(--line); text-decoration: none; color: inherit; font-weight: 650; transition: border-color .15s, transform .12s; }
+  .nav2 a:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .nav2 a small { font: 500 11px var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+  .nav2 a.next { text-align: right; }
+  .credit { margin: 26px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+
+  /* complexity pills */
+  .cx { display: inline-block; font: 700 12px var(--mono); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+        color: var(--k); background: color-mix(in srgb, var(--k) 13%, var(--paper)); transition: filter .25s; }
+  .cx.wrapok { white-space: normal; border-radius: 12px; }
+  .c1 { --k: var(--easy); } .clog { --k: var(--blue); } .cn { --k: var(--soft); } .cnlog { --k: var(--medium); } .cbad { --k: var(--hard); }
+  body.recall .hid { cursor: pointer; }
+  body.recall .hid:not(.shown) { filter: blur(7px); user-select: none; -webkit-user-select: none; }
+  body.recall .hid.shown { animation: reveal .3s; }
+  @keyframes reveal { from { transform: scale(.94); } 60% { transform: scale(1.03); } }
+
+  /* tables */
+  .tbl { overflow-x: auto; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
+       padding: 9px 12px; background: var(--wash); white-space: nowrap; }
+  td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td:first-child { font-weight: 650; }
+  td code { white-space: pre-wrap; word-break: break-word; }
+  tbody tr:hover { background: color-mix(in srgb, var(--c, var(--blue)) 5%, transparent); }
+
+  /* code */
+  .code { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #0d1322; color: #e6ebf5; }
+  .code figcaption { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; background: #161e33;
+        font: 500 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #9fb0d0; }
+  .code figcaption button { margin-left: auto; padding: 3px 10px; border: 1px solid #334164; border-radius: 999px; background: none;
+        color: #cdd8ee; cursor: pointer; font: 500 11px var(--mono); }
+  .code figcaption button:hover { border-color: #8fb2ff; }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 500 13px/1.6 var(--mono); tab-size: 4; }
+  .code i, td code i { font-style: normal; } td code { display: inline-block; max-width: 100%; }
+  td code .k { color: var(--blue); } td code .t { color: var(--hard); } td code .n { color: var(--medium); } td code .s { color: var(--easy); } td code .c { color: var(--soft); }
+  .code .k { color: #82aaff; } .code .t { color: #ff8fa3; } .code .n { color: #f7a072; } .code .s { color: #a8dba8; } .code .c { color: #7d8aa5; }
+
+  /* pattern cards + terms */
+  .pat { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line));
+         background: color-mix(in srgb, var(--c) 5%, var(--paper)); }
+  .pat h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 8px; font-size: 15.5px; }
+  .pat h4 small { font: 500 11.5px var(--mono); padding: 2px 9px; border-radius: 999px; color: var(--c);
+         background: color-mix(in srgb, var(--c) 14%, var(--paper)); }
+  .use { display: flex; gap: 8px; align-items: baseline; }
+  .use b { flex: none; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  dl.terms { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 0; margin: 0 0 10px;
+         border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  dl.terms dt, dl.terms dd { margin: 0; padding: 9px 12px; border-top: 1px solid var(--line); }
+  dl.terms dt { font-weight: 650; background: color-mix(in srgb, var(--c) 7%, var(--paper)); }
+  dl.terms dt:first-of-type, dl.terms dt:first-of-type + dd { border-top: 0; }
+
+  /* interview questions */
+  .qas { display: grid; gap: 8px; }
+  .qa { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qa summary { display: flex; gap: 10px; padding: 11px 14px; cursor: pointer; font-weight: 650; list-style: none; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before { content: "+"; flex: none; width: 10px; font: 700 14px/1.5 var(--mono); color: var(--c); }
+  .qa[open] summary::before { content: "–"; }
+  .qa summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .sec .qa p { margin: 0; padding: 0 14px 13px 34px; }
+  @media (min-width: 901px) and (max-width: 1480px) { #bigo, #iq { display: none; } }   /* the sidebar has both links */
+  .jump { display: inline-flex; margin: 0 0 16px; }
+  .sec code, .hit code { overflow-wrap: anywhere; }
+  .tile .adv { align-self: flex-start; font: 700 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; opacity: .85; }
+  .g-opts .q-ann, .g-opts .q-set, .g-opts .q-act, .g-opts .q-sec { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: pre-wrap; word-break: break-word; text-align: left; }
+  #side .lbl { margin: 12px 10px 4px; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+
+  /* big-o + search */
+  .filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .filter button { padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer;
+         font: 700 12px var(--mono); }
+  .filter button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .sec h3 a { color: inherit; text-decoration: none; }
+  .sec h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .bo td:last-child { text-align: right; white-space: nowrap; }
+  .bo .cx + .cx { margin-left: 6px; }
+  .bo small { font: 500 10.5px var(--mono); color: var(--soft); margin: 0 4px 0 8px; text-transform: uppercase; }
+  .hit { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+         background: var(--paper); border: 1.5px solid var(--line); transition: border-color .15s, transform .12s; }
+  .hit:hover { border-color: var(--c); transform: translateX(3px); }
+  .hit small { display: block; margin-bottom: 3px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+  mark { background: var(--marker); color: #14203a; border-radius: 3px; padding: 0 1px; }
+
+  /* ---------- quiz + flashcards ---------- */
+  dialog { border: 0; padding: 0; border-radius: 22px; background: var(--paper); color: var(--ink);
+           width: min(540px, calc(100vw - 28px)); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(10,16,30,.55); backdrop-filter: blur(4px); }
+  dialog[open] { animation: rise .3s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .g-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+  .g-head select { flex: 1; min-width: 0; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--wash); }
+  .g-stat { font: 700 13px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+  .g-close { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--wash); cursor: pointer; font-size: 16px; }
+  .g-track { height: 5px; margin: 14px 20px 0; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .g-track i { display: block; height: 100%; width: var(--w, 0%); background: var(--blue); transition: width .35s; }
+  .g-body { padding: 22px 20px 20px; }
+  .g-kicker { margin: 0; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .g-cue { margin: 8px 0 18px; font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; min-height: 2.5em; }
+  .g-cue.long { font-size: 17px; font-weight: 650; text-wrap: pretty; }
+  .g-opts { display: grid; gap: 9px; }
+  .g-opts button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; cursor: pointer;
+           border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); font-weight: 500; font-size: 15px;
+           transition: transform .12s, border-color .15s, background .15s; animation: pop .3s both; animation-delay: calc(var(--i) * 45ms); }
+  .g-opts button kbd { font: 700 11px var(--mono); color: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  .g-opts button:not(:disabled):hover { border-color: var(--blue); transform: translateX(4px); }
+  .g-opts button:disabled { cursor: default; }
+  .g-opts .right { border-color: var(--easy); background: color-mix(in srgb, var(--easy) 14%, var(--paper)); font-weight: 650; }
+  .g-opts .wrong { border-color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--paper)); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .g-foot { display: flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 16px; }
+  .g-foot p { margin: 0; flex: 1; color: var(--soft); }
+  .g-foot p b { color: var(--ink); }
+  .g-end { text-align: center; padding: 10px 0 4px; }
+  .g-end .big { font: 750 54px/1 var(--sans); margin: 6px 0; }
+  .g-end p { color: var(--soft); margin: 6px 0 18px; }
+  .fc { display: block; width: 100%; height: 260px; padding: 0; border: 0; background: none; cursor: pointer;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .fc-in { width: 100%; height: 100%; }
+  .fc.turn .fc-in { animation: turn .34s cubic-bezier(.2,.8,.3,1); }
+  @keyframes turn { from { transform: scaleX(0); } }
+  .fc-face { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 12px; padding: 20px; text-align: center; border-radius: 18px; border: 1.5px solid var(--line); background: var(--wash); }
+  .fc-face.rear { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--paper)); }
+  .fc:not(.flip) .fc-face.rear, .fc.flip .fc-face:not(.rear) { display: none; }
+  .fc-face b { font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; }
+  .fc-face.rear b { font-size: 24px; color: var(--blue); }
+  .fc-face b.long { font-size: 16px; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+  .fc-face small { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .fc-acts { display: flex; gap: 10px; margin-top: 14px; }
+  .fc-acts .btn { flex: 1; min-height: 44px; }
+  .fc-acts .again { color: var(--hard); } .fc-acts .got { color: var(--easy); }
+  .fc-tip { margin: 12px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+  .tabs { display: none; }
+  .bit { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 99; }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 900px) { #side { display: none; } }
+  @media (max-width: 720px) {
+    .top { padding: 10px 12px; gap: 8px 10px; }
+    .brand h1 { font-size: 15px; }
+    .brand p, .search kbd, .best { display: none; }
+    .search { flex: 1 1 80px; max-width: none; }
+    .search input { font-size: 16px; padding: 8px 12px; }
+    #play, #flash, #recall, #bigo, #iq { display: none; }
+    .btn { min-height: 40px; }
+    .meters { margin-left: 0; width: 100%; gap: 12px; }
+    .meter { flex: 1; min-width: 0; }
+    #stage { padding: 14px 12px 28px; }
+    h2.view { font-size: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { min-height: 96px; padding: 12px 12px 14px; }
+    .tile .gist { display: none; }
+    .tile .t { font-size: 15px; flex: 1; }
+    .back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 10px; padding: 0 14px 0 10px;
+        border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 500; text-decoration: none; color: inherit; }
+    .hero { padding: 16px; border-radius: 16px; }
+    .hero h2 { font-size: 24px; }
+    .hero .btn { min-height: 40px; }
+    .chips { top: -14px; }
+    .sec { padding: 14px 14px 16px; border-radius: 14px; }
+    .code pre { font-size: 12px; padding: 12px; }
+    dl.terms { grid-template-columns: 1fr; }
+    dl.terms dd { border-top: 0; padding-top: 0; }
+    dl.terms dt { background: none; padding-bottom: 2px; }
+    dl.terms dt:first-of-type + dd { border-top: 0; }
+    /* wide tables turn into stacked rows */
+    table.stack thead { display: none; }
+    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    table.stack tr:first-child { border-top: 0; }
+    table.stack td { padding: 0; border: 0; }
+    table.stack td:first-child { flex: 1 1 50%; order: 1; }
+    table.stack td.cxc { flex: none; order: 2; }
+    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
+    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
+    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    .bo td:last-child { white-space: normal; }
+    .nav2 a { padding: 10px 12px; font-size: 13.5px; }
+    .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); z-index: 5; }
+    .tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 50px; padding: 6px 2px;
+        border: 0; border-radius: 12px; background: none; color: var(--soft); font-size: 11px; font-weight: 500; cursor: pointer; }
+    .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tabs button.on { color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); font-weight: 650; }
+    .tabs button:active { transform: scale(.95); }
+    .g-head { padding: 14px 14px 0; gap: 8px; }
+    .g-track { margin: 12px 14px 0; }
+    .g-body { padding: 18px 14px 16px; }
+    .g-cue { font-size: 19px; text-wrap: pretty; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .fc-face b { overflow-wrap: anywhere; }
+  .map dt a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .map dt a.ext { color: var(--blue); }
+  /* step flows, sample answers, level tag */
+  .flow { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); }
+  .flow ol { display: flex; flex-wrap: wrap; gap: 8px 4px; margin: 0; padding: 0; list-style: none; }
+  .sec .flow li { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; font-weight: 650; }
+  .flow li span { padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 8px; background: var(--paper); }
+  .flow li + li::before { content: "→"; color: var(--c); font-weight: 750; }
+  .flow figcaption { margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+  .say { margin: 0 0 14px; padding: 12px 16px 14px; border-radius: 4px 16px 16px 16px; border: 1.5px solid color-mix(in srgb, var(--easy) 45%, var(--line)); background: color-mix(in srgb, var(--easy) 7%, var(--paper)); }
+  .say figcaption { margin-bottom: 4px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--easy); }
+  .say blockquote { margin: 0; line-height: 1.6; }
+  .say.bad { border-color: color-mix(in srgb, var(--hard) 40%, var(--line)); background: color-mix(in srgb, var(--hard) 6%, var(--paper)); }
+  .say.bad figcaption { color: var(--hard); }
+  .qa summary span { flex: 1; }
+  .lv { align-self: flex-start; flex: none; margin-top: 1px; padding: 1px 7px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); border-radius: 999px; font: 700 10.5px/1.6 var(--mono); color: var(--c); }
+  /* long title: own row on phones, shorter search on laptops */
+  @media (max-width: 720px) { .brand { flex: 1 0 100%; } }
+  @media (min-width: 901px) and (max-width: 1500px) { .search { flex: 1 1 120px; min-width: 0; } }
+</style>
+<script>
+  // Analytics with consent. Visitors in Europe are asked first; elsewhere it is on by default and can be switched off
+  // from the "Analytics choices" link. Never runs on localhost or a file opened from disk.
+  (() => {
+    const GA_ID = "GTM-TQP64W46";   // Google tag ID from the Analytics install snippet (a "G-…" measurement ID also works)
+    const CLARITY_ID = "zxp51d0idk";  // Microsoft Clarity project ID
+    const KEY = "dsa-analytics";      // "yes" or "no"; one answer covers every page on this site
+    const live = location.protocol === "https:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    // EU, EEA, UK and Switzerland by clock setting, including the EU's overseas regions. An unknown timezone is asked too.
+    const mustAsk = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy))/.test(tz);
+    const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const allowed = () => saved() === "yes" || (saved() !== "no" && !mustAsk);
+    const load = src => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.append(s); };
+    let running = false;
+    function start() {
+      if (running || !live) return; running = true;
+      if (GA_ID) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        window.gtag("js", new Date());
+        if (GA_ID.startsWith("GTM-")) load("https://www.googletagmanager.com/gtm.js?id=" + GA_ID);          // as in Google's own snippet for this tag
+        else { window.gtag("config", GA_ID); load("https://www.googletagmanager.com/gtag/js?id=" + GA_ID); } }
+      if (CLARITY_ID) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        load("https://www.clarity.ms/tag/" + CLARITY_ID); window.clarity("consent"); }
+    }
+    function stop() {                                  // scripts already on the page cannot be unloaded, so tell them to stop; nothing loads from the next visit
+      if (!running) return;
+      if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+      if (window.clarity) window.clarity("consent", false);
+    }
+    if (allowed()) start();
+
+    // ---- banner ----
+    let bar = null;
+    function choose(yes) { try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch {} yes ? start() : stop(); if (bar) bar.hidden = true; }
+    function ask() {
+      if (!bar) {
+        const css = document.createElement("style");
+        css.textContent = `.an-bar { position: fixed; left: 50%; translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 12px 16px; width: min(720px, calc(100vw - 24px));
+            padding: 14px 16px; border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #14203a); border: 1.5px solid var(--line, #d3dcea);
+            box-shadow: 0 12px 40px rgba(0,0,0,.22); font: 400 13.5px/1.5 var(--sans, system-ui, sans-serif); }
+          .an-bar[hidden] { display: none; } .an-bar div { flex: 1; min-width: 0; } .an-bar b { display: block; font-size: 14.5px; font-weight: 750; }
+          .an-bar span { color: var(--soft, #52607a); } .an-bar i { font-style: normal; font-size: 12px; white-space: nowrap; } .an-bar p { display: flex; gap: 8px; margin: 0; flex: none; }
+          .an-bar button { padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line, #d3dcea); background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+          .an-bar button:hover { border-color: var(--blue, #1c4fd1); }
+          @media (max-width: 600px) { .an-bar { flex-direction: column; align-items: stretch; } .an-bar button { flex: 1; min-height: 42px; } }`;
+        document.head.append(css);
+        bar = document.createElement("section"); bar.className = "an-bar"; bar.setAttribute("aria-label", "Analytics choice");
+        bar.innerHTML = `<div><b>Quick question</b><span>Can we track which topics you open? It helps us build better content. Uses Google Analytics and Microsoft Clarity (clicks and scrolling).</span></div>
+          <p><button type="button" data-an="no">Nope</button><button type="button" data-an="yes">Okay</button></p>`;
+        bar.onclick = e => { const b = e.target.closest("[data-an]"); if (b) choose(b.dataset.an === "yes"); };
+        document.body.append(bar);
+      }
+      const tabs = document.querySelector("nav.tabs");                // sit above the phone tab bar where a page has one
+      bar.style.bottom = 12 + (tabs ? tabs.offsetHeight : 0) + "px"; bar.hidden = false;
+    }
+    window.analyticsChoices = ask;
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-analytics-choices]")) ask(); });
+    const first = () => { if (live && mustAsk && !saved()) ask(); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", first) : first();
+  })();
+</script>
+</head>
+<body>
+<!-- seo:noscript:start (read by crawlers and assistants that do not run scripts; hidden in a normal browser) -->
+<noscript>
+  <h1>Operating Systems Quick Revision</h1>
+  <p>Interactive operating systems revision for SDE-1 to SDE-2: 13 topics on processes, scheduling, deadlock, virtual memory, files, I/O and Linux, 88 interview questions, flashcards and quizzes.</p>
+  <h2>Topics</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#kernel">Kernel, Modes &amp; System Calls</a>: What the operating system does, and how your program asks it for help.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#process">Processes</a>: States, the control block, fork and exec, zombies and orphans.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#osthreads">Threads &amp; Multitasking</a>: What threads share, kernel and user threads, concurrency and parallelism.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#scheduling">CPU Scheduling</a>: Who runs next, the classic algorithms, and a worked example.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#ipc">Talking Between Processes</a>: Pipes, shared memory, message queues, sockets and signals.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#sync">Mutex, Semaphore &amp; Classic Problems</a>: Protecting shared data, and the puzzles interviewers love.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#osdeadlock">Deadlock</a>: Four conditions, how to break them, and the banker’s algorithm.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#paging">Memory: Paging &amp; Segmentation</a>: Virtual addresses, page tables, TLB and fragmentation.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#virtualmem">Page Faults &amp; Replacement</a>: Demand paging, LRU, Belady’s anomaly and thrashing.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#files">File Systems &amp; Disks</a>: Inodes, links, journaling, and why fsync matters.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#io">Blocking, Non-blocking &amp; epoll</a>: How one thread can serve ten thousand connections.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#linux">Linux for Debugging</a>: The commands to name when they say “the server is slow”.</li><li><a href="https://priynshuchouhn.github.io/os-quick-revision/#hardware">CPU Caches, Numbers &amp; Compiling</a>: Small topics that explain big surprises.</li></ul>
+  <h2>Related pages</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/networks-quick-revision/">Computer Networks Quick Revision</a>: Interactive computer networks revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/">DBMS Quick Revision</a>: Interactive DBMS revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/hr-quick-revision/">HR &amp; Behavioural Quick Revision</a>: Interactive HR and behavioural interview prep for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/">Microservices, Kafka &amp; Redis Quick Revision</a>: Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/testing-quick-revision/">Testing Quick Revision</a>: Interactive software testing revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/java-quick-revision/">Java Quick Revision</a>: Java revision guide: collections, threads, JVM.</li><li><a href="https://priynshuchouhn.github.io/spring-boot-quick-revision/">Spring Boot Quick Revision</a>: Spring Boot revision guide with annotations.</li><li><a href="https://priynshuchouhn.github.io/hld-quick-revision/">HLD Quick Revision</a>: System design revision guide with design problems.</li><li><a href="https://priynshuchouhn.github.io/lld-quick-revision/">LLD Quick Revision</a>: Low-level design guide with worked Java designs.</li><li><a href="https://priynshuchouhn.github.io/sql-quick-revision/">SQL Quick Revision</a>: SQL revision guide with runnable queries.</li><li><a href="https://priynshuchouhn.github.io/dsa-quick-revision/">DSA Quick Revision</a>: Data structures and algorithms revision guide.</li></ul>
+  <p>This page needs JavaScript for its interactive features.</p>
+</noscript>
+<!-- seo:noscript:end -->
+<header class="top">
+  <div class="brand" id="brand">
+    <h1>Operating Systems Quick <mark>Revision</mark></h1>
+    <p>13 topics: processes, memory, files, Linux.</p>
+  </div>
+  <label class="search">
+    <input id="q" type="search" placeholder="Search anything…" aria-label="Search every topic">
+    <kbd>/</kbd>
+  </label>
+  <div class="actions">
+    <button class="btn primary" id="play">▶ Quiz me</button>
+    <button class="btn" id="flash" title="One fact per card: tap to flip, swipe to sort">Flashcards</button>
+    <button class="btn" id="recall" title="Blur definitions and code; tap one to reveal it">Hide answers</button>
+    <button class="btn" id="bigo" title="Every topic and the guide that covers it">Topic map</button>
+    <button class="btn" id="iq" title="Every interview question in the guide on one page">Interview Q&amp;A</button>
+    <button class="btn icon" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme">◐</button>
+  </div>
+  <div class="meters">
+    <span class="best" id="best" title="Best quiz streak"></span>
+    <div class="meter" id="m-rev">Revised <b></b><i></i></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav id="side" aria-label="Topics"></nav>
+  <main id="stage"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button id="t-home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Topics</button>
+  <button id="t-bigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg>Map</button>
+  <button id="t-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="12" height="16" rx="2"/><path d="M4 7v10"/></svg>Cards</button>
+  <button id="t-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/></svg>Quiz</button>
+  <button id="t-hide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Hide</span></button>
+</nav>
+
+<dialog id="game" aria-label="Quiz">
+  <div class="g-head">
+    <select id="g-topic" aria-label="Quiz topic"></select>
+    <span class="g-stat" id="g-score" title="Score this round">0</span>
+    <span class="g-stat" id="g-streak" title="Current streak">🔥 0</span>
+    <button class="g-close" id="g-close" aria-label="Close quiz">✕</button>
+  </div>
+  <div class="g-track"><i id="g-bar"></i></div>
+  <div class="g-body" id="g-body"></div>
+</dialog>
+
+<dialog id="cards" aria-label="Flashcards">
+  <div class="g-head">
+    <select id="c-topic" aria-label="Flashcard topic"></select>
+    <span class="g-stat" id="c-count" title="Cards you knew">0/0</span>
+    <button class="g-close" id="c-close" aria-label="Close flashcards">✕</button>
+  </div>
+  <div class="g-track"><i id="c-bar"></i></div>
+  <div class="g-body" id="c-body"></div>
+</dialog>
+
+<script>
+/* Content. One object per topic: id, t: title, g: starts a sidebar group, gist, s: sections of { h: heading, b: blocks }.
+   Blocks: {p} paragraph, {note}, {ul}, {ol}, {code, cap, l: language}, {terms: [[term, definition]]},
+           {tb: {hd, rows, term}} table, {qa: [[question, answer, 2 if it is an SDE-2 question]]},
+           {flow: [step, step], cap}, {say: "sample answer", cap, bad: true for a weak one}.
+   Markup inside text: **bold** and `code`. "// →" in the code shows what that line prints. */
+const T = [
+{ id: "kernel", g: "Processes", t: "Kernel, Modes & System Calls", gist: "What the operating system does, and how your program asks it for help.", s: [
+  { h: "What an OS does", b: [
+    { ul: ["**Shares the hardware:** many programs, a few CPU cores, one memory.", "**Protects:** one program cannot read or break another.", "**Hides detail:** you open a file, not a disk sector."] },
+    { terms: [
+      ["Kernel", "The core that is always in memory and controls the hardware."],
+      ["User mode", "The restricted way normal programs run. No direct access to devices."],
+      ["Kernel mode", "The privileged way, where every CPU instruction is allowed."],
+      ["System call", "The official door through which a program asks the OS to do something, such as `read` or `fork`."],
+      ["Interrupt", "A signal from hardware that makes the CPU stop and handle an event, such as a key press."],
+      ["Trap", "The same kind of jump, but caused by the running program itself, such as dividing by zero."] ] } ] },
+  { h: "One read, step by step", b: [
+    { flow: ["read() in your code", "CPU switches to kernel mode", "Kernel checks rights", "Data copied to your buffer", "Back to user mode"], cap: "This is a mode switch, not a context switch: the same process continues" },
+    { note: "System calls cost time. That is why `BufferedReader` is fast: it asks for 8 KB once instead of one byte 8,000 times." } ] },
+  { h: "Kernel designs", b: [
+    { tb: { hd: ["", "Monolithic", "Microkernel"], rows: [
+      ["Inside the kernel", "Drivers, file system, network, all of it", "Only the minimum: memory, scheduling, messages"],
+      ["Speed", "Fast, plain function calls", "Slower, more messages"],
+      ["One driver crashes", "Can take the system down", "Can be restarted alone"],
+      ["Example", "Linux (with loadable modules)", "QNX, seL4"] ] } } ] },
+  { h: "Virtual machine or container", b: [
+    { tb: { hd: ["", "Virtual machine", "Container"], rows: [
+      ["Has its own kernel", "Yes", "No, shares the host’s"],
+      ["Starts in", "Seconds to minutes", "Usually under a second"],
+      ["Isolation", "Stronger", "Weaker: one shared kernel"],
+      ["Built with", "Hypervisor", "Linux namespaces and cgroups"] ] } },
+    { p: "**Namespaces** decide what a container can **see** (its own processes, network, files). **cgroups** decide how much it can **use** (CPU, memory)." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is an operating system?", "Software that manages the hardware and gives programs a safe, simple way to use it: processes, memory, files and devices."],
+    ["User mode vs kernel mode?", "User mode is restricted. Kernel mode can do everything. The CPU switches on a system call, an interrupt or an error."],
+    ["What is a system call? Name a few.", "A request from a program to the kernel. `open`, `read`, `write`, `fork`, `exec`, `mmap`, `socket`."],
+    ["What happens when a computer starts?", "Firmware (UEFI) checks the hardware and loads the boot loader. That loads the kernel, which starts the first process (`systemd` on most Linux systems)."],
+    ["Container vs virtual machine?", "A VM runs its own kernel on virtual hardware. A container is a normal process with a limited view and limited resources.", 2],
+    ["What do cgroups and namespaces do?", "Namespaces limit what a process sees. cgroups limit how much CPU and memory it uses. Containers are built from both.", 2],
+    ["Why is a system call slower than a function call?", "The CPU changes mode, saves registers and checks arguments. So we batch work with buffers, or use tools such as `io_uring`.", 2] ] } ] } ] },
+
+{ id: "process", t: "Processes", gist: "States, the control block, fork and exec, zombies and orphans.", s: [
+  { h: "Program or process", b: [
+    { p: "A **program** is a file on disk. A **process** is that program running, with its own memory, open files and at least one thread. Open the same browser twice and you have one program and two processes." },
+    { tb: { hd: ["Memory part", "Holds"], rows: [
+      ["Text", "The machine code, read only"],
+      ["Data and BSS", "Global and static variables"],
+      ["Heap", "Memory you ask for while running. Grows up"],
+      ["Stack", "Function calls and local variables. Grows down"] ] } } ] },
+  { h: "States", b: [
+    { flow: ["New", "Ready", "Running", "Waiting", "Ready", "Running", "Terminated"], cap: "From Waiting a process always goes back to Ready first, never straight to Running" },
+    { terms: [
+      ["Ready", "Could run now, but every core is busy."],
+      ["Waiting", "Blocked until something happens, such as a disk read finishing."],
+      ["PCB", "The kernel’s record for one process: ID, state, registers, open files, memory map."],
+      ["Context switch", "Saving the state of one task and loading another, so they can share a core."] ] },
+    { note: "The direct cost of a switch is a few microseconds. The hidden cost is bigger: CPU caches are full of the old task’s data, so the new one starts slowly." } ] },
+  { h: "fork and exec", b: [
+    { cap: "C: parent and child", l: "c", code:
+`#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    pid_t pid = fork();                 // one call, returns twice
+    if (pid == 0) {                     // 0: I am the child
+        printf("child\\n");
+        return 7;
+    }
+    int status;
+    waitpid(pid, &status, 0);           // collect the child
+    printf("parent: child ended with %d\\n", WEXITSTATUS(status));
+    return 0;
+}` },
+    { ul: ["`fork` makes a copy of the process. The memory is **copy-on-write**: pages are shared until someone writes.", "`exec` replaces the current program with another one. The PID stays the same.", "A shell does both: fork a child, then exec your command in it."] } ] },
+  { h: "Unusual processes", b: [
+    { terms: [
+      ["Zombie", "Has ended, but its parent has not read the exit code yet. Uses only a table entry."],
+      ["Orphan", "Still running after its parent ended. PID 1 adopts it."],
+      ["Daemon", "Runs in the background with no terminal, such as `sshd`."] ] },
+    { note: "You cannot `kill` a zombie, because it is already dead. Fix or stop its **parent**." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Process vs program?", "A program is a file. A process is a running copy of it, with memory and resources."],
+    ["What are the process states?", "New, ready, running, waiting and terminated."],
+    ["What is in the PCB?", "Process ID, state, program counter, registers, scheduling data, memory map and open files."],
+    ["How many processes after calling `fork()` three times in a row?", "Eight. Each call doubles the number: 2 × 2 × 2."],
+    ["Zombie vs orphan?", "A zombie has ended but was not collected by its parent. An orphan is still running but its parent is gone."],
+    ["Why is a context switch expensive?", "Registers and memory maps are swapped, and the CPU caches and TLB are cold for the new task.", 2],
+    ["What is copy-on-write?", "After `fork`, parent and child share pages. A page is copied only when one of them writes. Redis uses this to save a snapshot while still serving.", 2],
+    ["A process has thousands of zombies. What is wrong?", "The parent never calls `wait`. Fix the parent. In containers, run a small init such as `tini` as PID 1.", 2] ] } ] } ] },
+
+{ id: "osthreads", t: "Threads & Multitasking", gist: "What threads share, kernel and user threads, concurrency and parallelism.", s: [
+  { h: "What is shared", b: [
+    { tb: { hd: ["Each thread has its own", "All threads of a process share"], rows: [
+      ["Stack", "Heap"], ["Registers and program counter", "Code"], ["Thread ID", "Global and static data"], ["Thread-local storage", "Open files and sockets"] ] } },
+    { p: "Sharing makes threads quick to start and easy to talk between. It is also why they can break each other’s data." } ] },
+  { h: "Process or thread", b: [
+    { tb: { hd: ["", "Process", "Thread"], rows: [
+      ["Memory", "Separate", "Shared"],
+      ["Start and switch", "Slower", "Faster"],
+      ["Talk to each other", "Through IPC", "Through shared variables"],
+      ["One crashes", "Others survive", "The whole process may die"],
+      ["Example", "Chrome runs sites in separate processes", "A web server with one pool of workers"] ] } } ] },
+  { h: "Words that sound alike", b: [
+    { terms: [
+      ["Concurrency", "Dealing with many tasks in the same period, perhaps by switching on one core."],
+      ["Parallelism", "Doing many tasks at the very same moment, on several cores."],
+      ["Preemptive", "The OS can take the CPU away at any time."],
+      ["Cooperative", "A task keeps the CPU until it gives it up itself."],
+      ["Race condition", "The result depends on who gets there first."] ] } ] },
+  { h: "Who schedules the thread", b: [
+    { tb: { hd: ["Model", "Meaning", "Example"], rows: [
+      ["1 : 1", "One user thread per kernel thread", "Java platform threads, pthreads on Linux"],
+      ["N : 1", "Many user threads on one kernel thread. One blocks, all block", "Early “green threads”"],
+      ["M : N", "Many light threads on a few kernel threads", "Go goroutines, Java virtual threads"] ] } },
+    { note: "How many threads? For CPU work, about one per core. For waiting work, roughly `cores × (1 + wait time ÷ compute time)`. Then measure." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Process vs thread?", "A process has its own memory. Threads live inside a process and share its heap, but each has its own stack."],
+    ["What do threads not share?", "Stack, registers, program counter and thread-local data."],
+    ["Concurrency vs parallelism?", "Concurrency is managing many tasks at once, even on one core. Parallelism is running them at the same instant on many cores."],
+    ["Why use processes when threads are lighter?", "Safety. A crash or a security hole in one process does not reach the others."],
+    ["8 cores, each task computes 10 ms and waits 90 ms. How many threads?", "About 8 × (1 + 90 ÷ 10) = 80. Start there and measure, because the database may have a smaller limit.", 2],
+    ["Why can a machine run a million goroutines but not a million OS threads?", "An OS thread reserves a large stack and a kernel entry. Light threads start with a tiny stack that grows, and share a few OS threads.", 2],
+    ["Amdahl’s law?", "The part that cannot run in parallel limits the gain. If 10% is serial, you can never be more than 10 times faster.", 2] ] } ] } ] },
+
+{ id: "scheduling", t: "CPU Scheduling", gist: "Who runs next, the classic algorithms, and a worked example.", s: [
+  { h: "The numbers", b: [
+    { terms: [
+      ["Arrival time", "When the task enters the ready queue."],
+      ["Burst time", "How long it needs the CPU."],
+      ["Turnaround time", "Completion minus arrival."],
+      ["Waiting time", "Time spent in the ready queue: turnaround minus burst."],
+      ["Response time", "From arrival until it first gets the CPU."],
+      ["Throughput", "Tasks finished per second."] ] } ] },
+  { h: "The algorithms", b: [
+    { tb: { hd: ["Algorithm", "Picks", "Preemptive", "Weak point"], rows: [
+      ["FCFS", "Who came first", "No", "Convoy effect: short tasks wait behind a long one"],
+      ["SJF", "The shortest burst", "No", "Long tasks may starve, bursts are only guesses"],
+      ["SRTF", "The shortest time left", "Yes", "Same, and more switches"],
+      ["Round robin", "Each in turn, for one time slice", "Yes", "Slice too small: all switching. Too big: becomes FCFS"],
+      ["Priority", "The highest priority", "Both", "Low priority may starve"],
+      ["Multilevel feedback queue", "Several queues; tasks move between them", "Yes", "Many settings to tune"] ] } },
+    { note: "**Aging** fixes starvation: the longer a task waits, the higher its priority gets." } ] },
+  { h: "Worked example", b: [
+    { p: "P1 needs 5, P2 needs 3, P3 needs 1. All arrive at time 0." },
+    { cap: "Average waiting time", code:
+`class Waiting {
+    static double fcfs(int[] burst) {
+        int now = 0, wait = 0;
+        for (int b : burst) { wait += now; now += b; }
+        return (double) wait / burst.length;
+    }
+
+    static double sjf(int[] burst) {
+        int[] sorted = burst.clone();
+        Arrays.sort(sorted);
+        return fcfs(sorted);
+    }
+
+    static double roundRobin(int[] burst, int slice) {
+        int[] left = burst.clone();
+        int now = 0, wait = 0;
+        var queue = new ArrayDeque<Integer>();
+        for (int i = 0; i < burst.length; i++) queue.add(i);
+        while (!queue.isEmpty()) {
+            int i = queue.poll(), run = Math.min(slice, left[i]);
+            now += run;
+            left[i] -= run;
+            if (left[i] > 0) queue.add(i);
+            else wait += now - burst[i];
+        }
+        return (double) wait / burst.length;
+    }
+
+    public static void main(String[] args) {
+        int[] burst = {5, 3, 1};
+        System.out.printf("%.2f%n", fcfs(burst));            // → 4.33
+        System.out.printf("%.2f%n", sjf(burst));             // → 1.67
+        System.out.printf("%.2f%n", roundRobin(burst, 2));   // → 4.33
+    }
+}` },
+    { p: "SJF gives the lowest average wait. Round robin does not win here, but every task gets its **first** turn quickly, so it feels responsive." } ] },
+  { h: "What Linux does", b: [
+    { p: "Linux aims to give each task a **fair share**. For years this was CFS, which ran the task with the least run time so far. From version 6.6 it moved to **EEVDF**, which also looks at a deadline, so short interactive tasks wait less. `nice` changes a task’s weight." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Preemptive vs non-preemptive?", "Preemptive: the OS can stop a running task. Non-preemptive: the task runs until it ends or waits."],
+    ["Which algorithm has the lowest average waiting time?", "SJF, when all tasks arrive together and bursts are known. SRTF when they arrive at different times."],
+    ["What is the convoy effect?", "In FCFS, one long task makes many short ones wait behind it."],
+    ["What is starvation, and how do you fix it?", "A task waits forever because others are always preferred. Use aging: raise its priority as it waits."],
+    ["How do you choose the round robin slice?", "Much larger than a context switch, but small enough to feel quick. A common rule: about 80% of bursts should finish within one slice."],
+    ["Turnaround vs response time?", "Turnaround is arrival until finished. Response is arrival until the first run."],
+    ["What is priority inversion?", "A low-priority task holds a lock that a high-priority one needs, and a medium one keeps the low one from running. Fix: priority inheritance. It happened on the Mars Pathfinder.", 2] ] } ] } ] },
+
+{ id: "ipc", t: "Talking Between Processes", gist: "Pipes, shared memory, message queues, sockets and signals.", s: [
+  { h: "The options", b: [
+    { tb: { hd: ["Way", "How it works", "Good for"], term: false, rows: [
+      ["Pipe", "One-way stream between related processes", "`ls | grep java`"],
+      ["Named pipe (FIFO)", "A pipe with a name in the file system", "Processes that are not related"],
+      ["Shared memory", "Both map the same memory", "Lots of data, highest speed"],
+      ["Message queue", "The kernel keeps separate messages", "Small messages, sender need not wait"],
+      ["Unix socket", "Two-way, same machine only", "Nginx to an app, Docker commands"],
+      ["Network socket", "Two-way, any machine", "Clients and servers"],
+      ["Signal", "A tiny notice with a number", "Stop, reload"] ] } } ] },
+  { h: "Shared memory or messages", b: [
+    { tb: { hd: ["", "Shared memory", "Message passing"], rows: [
+      ["Speed", "Fastest, no copy through the kernel", "Slower, each message is copied"],
+      ["Safety", "You must lock", "The kernel handles it"],
+      ["Across machines", "No", "Yes, with sockets"] ] } } ] },
+  { h: "Signals to know", b: [
+    { tb: { hd: ["Signal", "Meaning"], term: true, k: "Which signal is this?", rows: [
+      ["SIGTERM (15)", "Please stop. The program can clean up first. The default of `kill`"],
+      ["SIGKILL (9)", "Stop at once. Cannot be caught or ignored"],
+      ["SIGINT (2)", "Ctrl + C in the terminal"],
+      ["SIGHUP (1)", "Terminal closed. Many servers use it to reload settings"],
+      ["SIGSEGV (11)", "The program touched memory it may not use"],
+      ["SIGCHLD (17 on most Linux)", "A child process has ended"] ] } },
+    { note: "Kubernetes sends SIGTERM, waits 30 seconds by default, then sends SIGKILL. An app that ignores SIGTERM loses the requests it was working on." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is IPC? Name some ways.", "Inter-process communication: pipes, named pipes, shared memory, message queues, sockets and signals."],
+    ["Which is the fastest and why?", "Shared memory. After setup, no system call or copy is needed. But you must handle locking yourself."],
+    ["What happens in `cat a.txt | grep hi`?", "The shell makes a pipe and starts two processes. The output of `cat` goes into the pipe and `grep` reads from it. Both run at the same time."],
+    ["`kill` vs `kill -9`?", "`kill` sends SIGTERM, so the program can finish its work. `-9` sends SIGKILL, which ends it at once with no cleanup."],
+    ["Why might you choose a Unix socket over TCP on localhost?", "Less work: no TCP headers or checksums. And you can protect it with file permissions.", 2],
+    ["Your container takes 30 seconds to stop every time. Why?", "It ignores SIGTERM, often because a shell script is PID 1 and does not pass the signal on. Use `exec` in the script or an init process.", 2] ] } ] } ] },
+
+{ id: "sync", g: "Working together", t: "Mutex, Semaphore & Classic Problems", gist: "Protecting shared data, and the puzzles interviewers love.", s: [
+  { h: "The critical section", b: [
+    { p: "A **critical section** is code that touches shared data. A correct solution needs three things:" },
+    { terms: [
+      ["Mutual exclusion", "At most one inside at a time."],
+      ["Progress", "If nobody is inside, someone who wants to enter can."],
+      ["Bounded waiting", "Nobody waits forever while others go in again and again."] ] },
+    { p: "`count++` looks like one step, but it is three: read, add, write. Two threads can read the same value, and one update is lost." } ] },
+  { h: "The tools", b: [
+    { tb: { hd: ["Tool", "Idea", "Remember"], rows: [
+      ["Mutex", "One key. Who locks must unlock", "It has an owner"],
+      ["Binary semaphore", "Counter of 0 or 1", "No owner: any thread may signal"],
+      ["Counting semaphore", "Counter of N", "Limits how many use a resource"],
+      ["Spinlock", "Keeps checking in a loop", "Only for very short waits on many cores"],
+      ["Monitor", "Lock and condition in one object", "`synchronized` with `wait` and `notify` in Java"],
+      ["Read-write lock", "Many readers or one writer", "Helps when reads are far more common"] ] } } ] },
+  { h: "Readers and writers", b: [
+    { p: "Many may read together, but a writer needs to be alone. Simple version: the **first** reader locks writers out, and the **last** reader lets them in." },
+    { cap: "Readers first", code:
+`class Library {
+    private final Semaphore door = new Semaphore(1);     // writers, or the group of readers
+    private final Semaphore count = new Semaphore(1);    // protects the number below
+    private int readers = 0;
+
+    void read(Runnable work) throws InterruptedException {
+        count.acquire();
+        if (++readers == 1) door.acquire();              // first in: close the door to writers
+        count.release();
+        try { work.run(); }
+        finally {
+            count.acquireUninterruptibly();
+            if (--readers == 0) door.release();          // last out: open it again
+            count.release();
+        }
+    }
+
+    void write(Runnable work) throws InterruptedException {
+        door.acquire();
+        try { work.run(); } finally { door.release(); }
+    }
+}` },
+    { note: "Weak point: if readers keep coming, a writer may never get in. Say this before the interviewer does." } ] },
+  { h: "Dining philosophers", b: [
+    { p: "Five people, five forks, each needs two. If all pick up the left fork together, all wait forever. Fixes: always take the **lower-numbered** fork first, or let only **four** sit at once." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Mutex vs binary semaphore?", "A mutex has an owner: only the thread that locked it can unlock it. A semaphore has none, so it is used for signalling between threads."],
+    ["What is a critical section?", "Code that uses shared data and must not be run by two threads at the same time."],
+    ["When is a spinlock better than a mutex?", "When the wait is shorter than two context switches and you have several cores. On one core it only wastes time."],
+    ["Explain producer and consumer.", "A shared buffer with a limit. Producers wait when it is full, consumers when it is empty. Use two semaphores and a mutex, or a `BlockingQueue`."],
+    ["How do you avoid deadlock with the dining philosophers?", "Break the circle: always take the lower-numbered fork first, or allow at most four people at the table."],
+    ["Why must you check a condition in a `while`, not an `if`?", "A thread can wake up without a signal, or another thread may have taken the item first. So check again after waking.", 2],
+    ["How is a mutex built?", "On an atomic CPU instruction such as compare-and-swap. If it is free, no kernel call is needed. If not, the thread sleeps in the kernel (a futex on Linux).", 2] ] } ] } ] },
+
+{ id: "osdeadlock", t: "Deadlock", gist: "Four conditions, how to break them, and the banker’s algorithm.", s: [
+  { h: "Four conditions, all needed", b: [
+    { tb: { hd: ["Condition", "Meaning", "How to break it"], rows: [
+      ["Mutual exclusion", "Only one can use it", "Share it, for example read only"],
+      ["Hold and wait", "Keeps one, asks for another", "Ask for everything at once"],
+      ["No preemption", "It cannot be taken away", "Give up what you hold if you cannot get the next (`tryLock`)"],
+      ["Circular wait", "A waits for B, B waits for A", "Always lock in one fixed order. **The usual fix**"] ] } } ] },
+  { h: "Ways to deal with it", b: [
+    { tb: { hd: ["Way", "Idea", "Who does it"], rows: [
+      ["Prevention", "Make one of the four impossible", "Your code, with lock order"],
+      ["Avoidance", "Grant only if the state stays safe", "Banker’s algorithm, mostly in books"],
+      ["Detection and recovery", "Let it happen, find the circle, stop one", "Databases"],
+      ["Ignore it", "Rare, so restart", "Most operating systems"] ] } } ] },
+  { h: "Banker’s algorithm", b: [
+    { p: "The state is **safe** if there is some order in which everyone can finish. Look for a process whose remaining need fits into what is free, let it finish, take back what it held, and repeat." },
+    { cap: "Is this state safe?", code:
+`class Banker {
+    static List<Integer> safeOrder(int[] free, int[][] held, int[][] max) {
+        int n = held.length;
+        int[] work = free.clone();
+        var order = new ArrayList<Integer>();
+        boolean moved = true;
+        while (moved) {
+            moved = false;
+            for (int p = 0; p < n; p++) {
+                if (order.contains(p) || !fits(max[p], held[p], work)) continue;
+                for (int r = 0; r < work.length; r++) work[r] += held[p][r];   // it finishes, gives back
+                order.add(p);
+                moved = true;
+            }
+        }
+        return order.size() == n ? order : List.of();        // empty: not safe
+    }
+
+    static boolean fits(int[] max, int[] held, int[] work) {
+        for (int r = 0; r < work.length; r++) if (max[r] - held[r] > work[r]) return false;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int[][] held = {{0,1,0}, {2,0,0}, {3,0,2}, {2,1,1}, {0,0,2}};
+        int[][] max  = {{7,5,3}, {3,2,2}, {9,0,2}, {2,2,2}, {4,3,3}};
+        System.out.println(safeOrder(new int[]{3,3,2}, held, max));   // → [1, 3, 4, 0, 2]
+        System.out.println(safeOrder(new int[]{0,0,0}, held, max));   // → []
+    }
+}` } ] },
+  { h: "Similar words", b: [
+    { terms: [
+      ["Livelock", "Everyone keeps reacting to the others, but nobody gets anywhere. Like two people in a corridor stepping the same way."],
+      ["Starvation", "One waits forever while others make progress."],
+      ["Unsafe state", "Not stuck yet, but there is no guaranteed way for all to finish."] ] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is a deadlock?", "Two or more tasks each hold something the other needs, so all wait forever."],
+    ["What are the four conditions?", "Mutual exclusion, hold and wait, no preemption, circular wait. All four must be true."],
+    ["How do you prevent it in real code?", "Take locks in one fixed order, hold them for a short time, and use a timeout when you try to lock."],
+    ["Does an unsafe state mean deadlock?", "No. It means a deadlock is possible. A safe state means it can be avoided for sure."],
+    ["Deadlock vs livelock vs starvation?", "Deadlock: all stuck, none moving. Livelock: all moving, no progress. Starvation: one is stuck, the others are fine."],
+    ["Why don’t real systems use the banker’s algorithm?", "You must know the maximum need of every process in advance, and the check runs on each request.", 2],
+    ["Two transactions deadlock in the database. What happens?", "The database finds the circle, ends one transaction with an error and lets the other go on. Your code should retry the whole transaction.", 2] ] } ] } ] },
+
+{ id: "paging", g: "Memory", t: "Memory: Paging & Segmentation", gist: "Virtual addresses, page tables, TLB and fragmentation.", s: [
+  { h: "Why addresses are virtual", b: [
+    { p: "Every process thinks it has all the memory to itself, starting near zero. The hardware (MMU) turns each virtual address into a physical one. This gives **isolation**, lets programs use more than the RAM, and lets processes share code." },
+    { flow: ["Virtual address", "TLB", "Page table (on a miss)", "Physical address", "RAM"], cap: "The TLB remembers recent answers, so most lookups are very fast" },
+    { terms: [
+      ["Page", "A fixed block of virtual memory, usually 4 KB."],
+      ["Frame", "A block of physical memory of the same size."],
+      ["Page table", "Maps the virtual blocks to the physical ones. One per process."],
+      ["TLB", "A small, very fast cache of recent address translations inside the CPU."],
+      ["MMU", "The hardware that translates addresses."] ] } ] },
+  { h: "Do the sum", b: [
+    { cap: "Split an address", code:
+`int pageSize = 4096;                       // 4 KB = 2^12, so the last 12 bits are the offset
+int address = 20_500;
+int page = address / pageSize;
+int offset = address % pageSize;
+System.out.println(page + " " + offset);   // → 5 20
+
+int[] pageTable = {7, 2, 9, 4, 1, 3};      // page → frame
+System.out.println(pageTable[page] * pageSize + offset);   // → 12308
+
+// average access time: TLB 1 ns, memory 100 ns, 98% hits, one-level table
+double avg = 0.98 * (1 + 100) + 0.02 * (1 + 100 + 100);
+System.out.println(Math.round(avg));       // → 103` } ] },
+  { h: "Paging or segmentation", b: [
+    { tb: { hd: ["", "Paging", "Segmentation"], rows: [
+      ["Block size", "Fixed", "Different sizes"],
+      ["Follows", "The hardware", "The program: code, data, stack"],
+      ["Waste", "Internal", "External"],
+      ["Used today", "Yes, everywhere", "Hardly, only in small traces"] ] } },
+    { terms: [
+      ["Internal fragmentation", "Unused room inside a block you were given. Ask for 5 KB, get 8 KB."],
+      ["External fragmentation", "Enough free memory in total, but in pieces too small to use."],
+      ["Compaction", "Moving blocks together to make one big free area."] ] } ] },
+  { h: "Big page tables", b: [
+    { p: "A flat table for a 64-bit address would be enormous. So the table is a **tree** (four levels on most x86-64 machines), and empty branches are not stored. **Huge pages** (2 MB) mean fewer entries and fewer TLB misses, which databases like." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is virtual memory?", "Each process gets its own large address space. Hardware maps it to RAM, and pages that are not needed can stay on disk."],
+    ["What is paging?", "Memory is cut into fixed pages, and RAM into frames of the same size. Any page can go into any frame."],
+    ["Internal vs external fragmentation?", "Internal is waste inside a given block. External is free space split into pieces too small to use. Paging has only the first."],
+    ["What is a TLB, and what happens on a miss?", "A cache of page table entries. On a miss the CPU walks the page table in memory, which is slower, and stores the result."],
+    ["Stack vs heap?", "The stack holds function calls and frees itself on return. The heap is for data that lives longer and must be freed or collected."],
+    ["Why are page tables multi-level?", "Most of the address space is empty. A tree stores only the used parts, so it takes little memory.", 2],
+    ["What do huge pages help with?", "One TLB entry covers 2 MB instead of 4 KB. That helps programs with large memory, such as databases and the JVM with a big heap.", 2] ] } ] } ] },
+
+{ id: "virtualmem", t: "Page Faults & Replacement", gist: "Demand paging, LRU, Belady’s anomaly and thrashing.", s: [
+  { h: "A page fault", b: [
+    { flow: ["Program touches a page", "Not in RAM: fault", "Kernel finds it on disk", "Loads it into a free frame", "Updates the table", "Runs the instruction again"], cap: "Demand paging: load a page only when it is first used" },
+    { tb: { hd: ["Kind", "What it means"], term: true, k: "Which kind of fault?", rows: [
+      ["Minor", "The data is already in RAM and only the mapping is missing. Fast"],
+      ["Major", "It must be read from disk. Thousands of times slower"],
+      ["Segmentation fault", "The address is not yours. The program is stopped"] ] } } ] },
+  { h: "Which page goes out?", b: [
+    { tb: { hd: ["Algorithm", "Removes", "Note"], rows: [
+      ["FIFO", "The oldest one", "Simple, but may get worse with more frames"],
+      ["Optimal", "The one not needed for the longest time", "Needs the future. Used only to compare"],
+      ["LRU", "The one unused for the longest time", "Good, but exact tracking is costly"],
+      ["Clock (second chance)", "The first one whose “used” bit is 0", "Cheap copy of LRU, close to what systems really do"] ] } },
+    { cap: "Count the page faults", code:
+`class Pages {
+    static int faults(int[] refs, int frames, boolean lru) {
+        var inRam = new LinkedHashMap<Integer, Boolean>(16, 0.75f, lru);   // true: order by last use
+        int faults = 0;
+        for (int p : refs) {
+            if (inRam.get(p) != null) continue;                            // hit
+            faults++;
+            if (inRam.size() == frames) inRam.remove(inRam.keySet().iterator().next());
+            inRam.put(p, true);
+        }
+        return faults;
+    }
+
+    public static void main(String[] args) {
+        int[] refs = {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5};
+        System.out.println(faults(refs, 3, false));   // → 9
+        System.out.println(faults(refs, 4, false));   // → 10
+        System.out.println(faults(refs, 3, true));    // → 10
+        System.out.println(faults(refs, 4, true));    // → 8
+    }
+}` },
+    { p: "Look at the first two lines: FIFO with **more** frames had **more** faults. That is **Belady’s anomaly**. LRU never does this." } ] },
+  { h: "Thrashing", b: [
+    { p: "Too many programs, too little RAM: the system spends its time moving pages and does almost no work. CPU use **falls**, so a naive system starts even more programs and makes it worse." },
+    { terms: [
+      ["Working set", "The pages a program really needs at this time. If they all fit, it runs well."],
+      ["Swap", "Disk space used as an overflow for RAM."],
+      ["OOM killer", "Linux picks a process and ends it when memory is gone."] ] },
+    { note: "Container killed with exit code **137**? That is 128 + 9: it got SIGKILL, very often because it went over its memory limit." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is demand paging?", "A page is loaded only when the program first touches it, so programs start faster and use less RAM."],
+    ["What happens on a page fault?", "The CPU jumps to the kernel. It finds the page, loads it, maybe removes another one, updates the table and runs the instruction again."],
+    ["What is Belady’s anomaly?", "With FIFO, giving a program more frames can cause more page faults. LRU and optimal do not have it."],
+    ["What is thrashing and how do you stop it?", "The system mostly swaps pages. Run fewer programs, add RAM, or fix the program that uses too much."],
+    ["Which replacement algorithm is best?", "Optimal in theory, but it needs the future. Real systems use something close to LRU."],
+    ["What is a memory-mapped file?", "`mmap` puts a file into the address space. You read it like an array and the kernel loads pages when needed. Kafka uses it for its index files.", 2],
+    ["A pod restarts with exit code 137. How do you check?", "Look for `OOMKilled` in the pod status. Compare the limit with real use: heap plus threads, metaspace and direct buffers. Then fix the leak or raise the limit.", 2] ] } ] } ] },
+
+{ id: "files", g: "Files, I/O & Linux", t: "File Systems & Disks", gist: "Inodes, links, journaling, and why fsync matters.", s: [
+  { h: "What a file is", b: [
+    { terms: [
+      ["Inode", "Stores everything about a file except its name: size, owner, rights and where the blocks are."],
+      ["Directory", "A list that maps names to inode numbers."],
+      ["File descriptor", "A small number a process uses for something it has opened. 0, 1 and 2 are input, output and errors."],
+      ["Journaling", "Write down the planned change first, so a crash halfway can be repaired quickly."],
+      ["Page cache", "Free RAM that the kernel uses to keep recently used disk data."] ] } ] },
+  { h: "Hard link or soft link", b: [
+    { tb: { hd: ["", "Hard link", "Soft (symbolic) link"], rows: [
+      ["Points to", "The same inode", "A path"],
+      ["Original deleted", "Data still there", "Broken link"],
+      ["Across disks", "No", "Yes"],
+      ["To a folder", "Not normally", "Yes"] ] } },
+    { cap: "Try it", l: "sh", code:
+`echo hello > a.txt
+ln a.txt hard.txt          # same inode
+ln -s a.txt soft.txt       # only a path
+rm a.txt
+cat hard.txt               # hello
+cat soft.txt               # No such file or directory` } ] },
+  { h: "When is data really saved?", b: [
+    { p: "`write()` usually returns when the data is in the **page cache**, not on disk. A power cut can lose it. `fsync()` waits until the disk has it. Databases call it before they say “committed”." },
+    { note: "Disk is full but `du` finds nothing big? A process may still hold a **deleted** file open. `lsof +L1` shows it. The space comes back when the process closes it." } ] },
+  { h: "Disks and RAID", b: [
+    { tb: { hd: ["RAID", "How", "Disks that may fail", "Space you can use"], rows: [
+      ["0", "Split over disks", "None", "All of it"],
+      ["1", "Mirror", "All but one in the mirror", "One disk"],
+      ["5", "Split, plus parity", "1", "n − 1 disks"],
+      ["6", "Split, plus double parity", "2", "n − 2 disks"],
+      ["10", "Mirrors, then split", "One per mirror", "Half"] ] } },
+    { p: "An SSD has no moving arm, so random reads are far faster than on a hard disk. Reading in order is still the fastest on both, which is why logs and Kafka only append." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is an inode?", "The record of a file: size, owner, rights, times and block positions. The name is not in it. The directory holds the name."],
+    ["Hard link vs soft link?", "A hard link is another name for the same inode. A soft link is a small file that holds a path, so it breaks if the target goes."],
+    ["What does `chmod 754` mean?", "Owner 7: read, write, run. Group 5: read, run. Others 4: read only."],
+    ["What is RAID? 0 vs 1 vs 5?", "Several disks acting as one. 0 is speed with no safety, 1 is a mirror, 5 survives one failed disk using parity."],
+    ["“Too many open files”. What is it?", "The process reached its limit of file descriptors. Sockets count too. Usually something is not closed. Check with `lsof`, then fix the leak or raise the limit.", 2],
+    ["Disk has free space but you cannot create files. Why?", "The inodes ran out, from millions of tiny files. Check with `df -i`.", 2],
+    ["Is RAID a backup?", "No. It protects against a broken disk, not against a deleted table or an attack. You still need copies elsewhere.", 2] ] } ] } ] },
+
+{ id: "io", t: "Blocking, Non-blocking & epoll", gist: "How one thread can serve ten thousand connections.", s: [
+  { h: "Four ways to wait", b: [
+    { tb: { hd: ["Way", "What the thread does", "Example"], rows: [
+      ["Blocking", "Sleeps until the data is there", "Classic Java sockets"],
+      ["Non-blocking", "Gets “not yet” at once and must ask again", "A socket with `O_NONBLOCK`"],
+      ["Multiplexing", "Asks the kernel which of many sockets are ready", "`select`, `poll`, `epoll`, Java NIO `Selector`"],
+      ["Asynchronous", "Hands over the work, is told when it is finished", "`io_uring`, Windows IOCP"] ] } },
+    { p: "**Blocking or not** is about the thread waiting. **Synchronous or not** is about who finishes the job: you, or someone who tells you later." } ] },
+  { h: "select, poll, epoll", b: [
+    { tb: { hd: ["", "select", "poll", "epoll"], rows: [
+      ["Most sockets", "1,024 usually", "No fixed limit", "No fixed limit"],
+      ["Work per call", "Checks all of them", "Checks all of them", "Returns only the ready ones"],
+      ["System", "Everywhere", "Unix", "Linux (macOS has `kqueue`)"] ] } } ] },
+  { h: "Two server designs", b: [
+    { tb: { hd: ["", "One thread per request", "Event loop"], rows: [
+      ["Used by", "Tomcat with Spring MVC", "Nginx, Node.js, Netty, Redis"],
+      ["10,000 idle connections", "Heavy with OS threads", "Easy"],
+      ["Code", "Simple, top to bottom", "Callbacks, promises or reactive"],
+      ["Never do", "Hold a thread for minutes", "Block or compute for long inside the loop"] ] } },
+    { note: "Java **virtual threads** give the simple style with the low cost: you write blocking code and the JVM parks the thread cheaply." } ] },
+  { h: "Zero copy", b: [
+    { p: "Sending a file normally copies it from the page cache to your program and back to the kernel. `sendfile` lets the kernel send it directly. Kafka and Nginx use it. In Java it is `FileChannel.transferTo`. With TLS in the app this trick is usually lost, because the data must be encrypted first." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Blocking vs non-blocking I/O?", "Blocking: the thread sleeps until data arrives. Non-blocking: the call returns at once, even if there is nothing yet."],
+    ["How does Node.js handle many users with one thread?", "An event loop. The kernel reports which sockets are ready, and the loop runs a short callback for each. Heavy work must go to other threads."],
+    ["Why is `epoll` better than `select`?", "`select` checks every socket on each call. `epoll` keeps the list in the kernel and returns only the ready ones.", 2],
+    ["What is the C10K problem?", "Serving ten thousand connections at once. One OS thread each is too heavy, so servers moved to event loops.", 2],
+    ["What happens if you block the event loop?", "Every connection on that loop waits. One slow query or a big JSON parse makes all users slow.", 2],
+    ["What is zero copy?", "The kernel sends file data straight to the network without copying it through your program.", 2] ] } ] } ] },
+
+{ id: "linux", t: "Linux for Debugging", gist: "The commands to name when they say “the server is slow”.", s: [
+  { h: "Which command", b: [
+    { tb: { hd: ["Question", "Command"], rows: [
+      ["What uses the CPU or memory?", "`top` or `htop`"],
+      ["Is it waiting for the disk?", "`iostat -x 1`, or `wa` in `top`"],
+      ["How much memory is free?", "`free -h`. Look at **available**, not free"],
+      ["Is the disk full?", "`df -h`, then `du -sh *`"],
+      ["Who uses port 8080?", "`ss -ltnp` or `lsof -i :8080`"],
+      ["What does this process call?", "`strace -p PID`"],
+      ["What did the service log?", "`journalctl -u app -f`"],
+      ["Is the other machine reachable?", "`curl -v`, `dig`, `traceroute`"] ] } } ] },
+  { h: "Search a log", b: [
+    { cap: "Top 3 addresses with errors", l: "sh", code:
+`# access.log line: 10.0.0.7 GET /pay 500
+awk '$4 >= 500 {print $1}' access.log | sort | uniq -c | sort -rn | head -3
+
+grep -c " 500$" access.log              # how many
+grep -C 3 "OutOfMemory" app.log         # with 3 lines around it
+tail -f app.log | grep --line-buffered ERROR` } ] },
+  { h: "Load average", b: [
+    { p: "The three numbers in `uptime` are the average count of tasks that run or wait, over 1, 5 and 15 minutes. On **4 cores**, a load of 4 means fully busy and 12 means tasks are queuing. On Linux it also counts tasks waiting for the **disk**, so load can be high while the CPU is idle." } ] },
+  { h: "A plan to say out loud", b: [
+    { ol: ["**What changed?** A release, traffic, a config?", "**Which resource is full?** CPU, memory, disk or network.", "**Which process**, then which thread or query?", "**Look inside:** logs, thread dump, slow query log.", "**Stop the pain first** (roll back, restart, scale), then find the cause."] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How do you find what is using port 8080?", "`ss -ltnp` or `lsof -i :8080`. Both show the process ID."],
+    ["How do you find a word in all files of a folder?", "`grep -rn \"word\" folder/`. `-r` goes into subfolders and `-n` shows line numbers."],
+    ["How do you watch a log live?", "`tail -f app.log`, often with `grep` after it."],
+    ["`free` shows almost no free memory. Is that bad?", "Not by itself. Linux uses spare RAM as page cache and gives it back when needed. Look at the “available” column.", 2],
+    ["Load average is 20 but CPU use is 5%. Why?", "Tasks are waiting for something, often a slow disk or a network file system. Check `iostat` and tasks in state D.", 2],
+    ["A Java process uses 100% of one core. How do you find the code?", "`top -H -p PID` shows the busy thread. Turn its ID into hex and look for that `nid` in a `jstack` dump. Newer JDKs may print it in decimal.", 2] ] } ] } ] },
+
+{ id: "hardware", g: "Under the hood", t: "CPU Caches, Numbers & Compiling", gist: "Small topics that explain big surprises.", s: [
+  { h: "How far away is the data?", b: [
+    { tb: { hd: ["Place", "About", "If one CPU cycle were one second"], rows: [
+      ["L1 cache", "1 ns", "A few seconds"],
+      ["Main memory", "100 ns", "About 5 minutes"],
+      ["SSD read", "100 µs", "About 3 days"],
+      ["Round trip in a data centre", "500 µs", "About 2 weeks"],
+      ["Hard disk seek", "10 ms", "About a year"] ] } },
+    { p: "Rough numbers, for a CPU of about 3 GHz. Memory is loaded in **cache lines** of usually 64 bytes, so neighbours come for free. That is why an array beats a linked list, and walking a matrix **row by row** beats column by column." },
+    { terms: [
+      ["Temporal locality", "What you used just now, you will probably use again soon."],
+      ["Spatial locality", "What sits next to it will probably be needed too."],
+      ["False sharing", "Two threads change different variables on the same cache line and slow each other down."] ] } ] },
+  { h: "Numbers", b: [
+    { cap: "Surprises", code:
+`System.out.println(0.1 + 0.2);                        // → 0.30000000000000004
+System.out.println(new java.math.BigDecimal("0.1").add(new java.math.BigDecimal("0.2")));   // → 0.3
+System.out.println(Integer.toBinaryString(-1).length());   // → 32
+System.out.println(~5 + 1);                           // → -5
+System.out.println(16_777_216f + 1f == 16_777_216f);  // → true` },
+    { ul: ["Negative whole numbers use **two’s complement**: flip the bits and add 1.", "0.1 has no exact binary form. Never use `double` for money.", "**Big endian** puts the largest byte first. Networks use it. x86 is little endian."] } ] },
+  { h: "From code to program", b: [
+    { flow: ["Preprocessor", "Compiler", "Assembler", "Linker", "Loader"], cap: "The classic path for C" },
+    { tb: { hd: ["", "Static linking", "Dynamic linking"], rows: [
+      ["Library is", "Copied into the program", "Loaded when it starts"],
+      ["File size", "Bigger", "Smaller"],
+      ["Library gets a security fix", "Build again", "Replace one file"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why is 0.1 + 0.2 not 0.3?", "Both have endless binary forms, so they are rounded. For money use `BigDecimal` or whole paise."],
+    ["What is two’s complement?", "The way negative integers are stored: flip all bits and add one. Adding then works the same for positive and negative numbers."],
+    ["Compiler vs interpreter?", "A compiler translates the whole program first. An interpreter runs it step by step. Java and JavaScript use both."],
+    ["Array vs linked list: which is faster to walk through?", "The array, by a lot. Its items are side by side, so the CPU cache loads several at once.", 2],
+    ["What is false sharing?", "Two threads write to different variables that share a cache line. The cores keep taking the line from each other. Padding, or `LongAdder`, avoids it.", 2],
+    ["Big endian vs little endian?", "The order of bytes in memory. Big endian starts with the largest part. It matters when you read binary files or network data.", 2] ] } ] } ] },
+];
+
+// Quiz questions of their own: { topic id: [[question, right answer, wrong, wrong, wrong]] }.
+const QUIZ = {
+io: [["A server holds 10,000 idle connections. What fits best?", "One event loop with epoll", "One operating system thread for each", "One process for each", "Asking every connection in a busy loop"],
+  ["What does a non-blocking read do when there is no data?", "Returns at once and says “nothing yet”", "Waits until data comes", "Closes the connection", "Returns old data again"],
+  ["Which work gains most from many threads on a few cores?", "Waiting for the network and disk", "Pure number crunching", "Sorting one array in memory", "Compressing one file with one algorithm"]],
+linux: [["Which command shows which process uses port 8080?", "lsof -i :8080", "chmod 8080", "df -h", "tail -f 8080"],
+  ["`kill -9` differs from `kill` because it…", "gives the program no chance to clean up", "asks more politely", "stops only child processes", "restarts the program"],
+  ["What does `chmod 640 file` allow?", "Owner reads and writes, group reads", "Everyone reads", "Owner only reads", "Group reads and writes"]],
+};
+
+// Topic map: [category, { where: "topic|topic" }]. "hld#caching" points to the topic caching in the hld guide, no # means this guide.
+const MAP = [
+["Processes and threads", { kernel: "User and kernel mode|System calls|Interrupts|VM vs container", process: "Process states|PCB|Context switch|fork and exec|Zombie and orphan", osthreads: "Process vs thread|Concurrency vs parallelism|Threading models", scheduling: "FCFS|SJF|Round robin|Priority|Starvation and aging|Priority inversion", ipc: "Pipes|Shared memory|Signals|Sockets" }],
+["Synchronization", { sync: "Mutex vs semaphore|Spinlock|Monitor|Producer and consumer|Readers and writers|Dining philosophers", osdeadlock: "Four conditions|Prevention|Banker’s algorithm|Livelock" }],
+["Memory", { paging: "Virtual memory|Paging|Segmentation|TLB|Fragmentation", virtualmem: "Demand paging|Page fault|LRU and FIFO|Belady’s anomaly|Thrashing" }],
+["Files, I/O and hardware", { files: "Inode|Hard and soft link|Journaling|RAID", io: "Blocking vs non-blocking|epoll|Zero copy", linux: "Linux commands|Load average|Reading logs", hardware: "Cache levels|Locality|Two’s complement|Floating point|Linking" }],
+["Threads in Java", { "java#threads": "Thread life cycle|wait and notify", "java#locks": "synchronized vs ReentrantLock", "java#coordination": "CountDownLatch|Semaphore in Java", "java#async": "Thread pools|CompletableFuture", "java#lockfree": "Compare and swap", "java#gc": "Garbage collection" }],
+["The other CS subjects", { "networks#sockets": "Sockets and ports", "networks#url": "What happens when you type a URL", "dbms#dblocks": "Deadlocks in a database", "dbms#storage": "Pages and the buffer pool", "lld#oop": "Object-oriented programming" }],
+];
+
+const TITLES = {"dbms#dblocks": "Locks & Deadlocks in a Database", "dbms#storage": "Pages, Files & B+ Tree Splits", "java#async": "Thread Pools & CompletableFuture", "java#coordination": "Latch, Barrier & Semaphore", "java#gc": "Garbage Collection", "java#lockfree": "Atomics & Lock-Free Code", "java#locks": "Locks & Deadlocks", "java#threads": "Threads: The Basics", "lld#oop": "OOP: The Four Pillars", "networks#sockets": "Ports, Sockets & Connections", "networks#url": "What Happens When You Type a URL"};   // topic names in the other guides
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+const plain = s => String(s).replace(/\*\*|`/g, "");
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement, stage = $("#stage"), side = $("#side"), q = $("#q");
+T.forEach((t, i) => { t.i = i; t.h = (212 + i * 47) % 360; });
+
+const LANG = {                                        // tiny highlighters: [comments, text, numbers, special, keywords]
+  java: [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)'/, /\b\d[\d_]*(?:\.\d+)?L?\b/, /@(?!interface)[A-Z]\w*/,
+         /@interface\b|\b(?:abstract|boolean|break|case|catch|class|continue|default|do|double|else|enum|extends|false|final|finally|for|if|implements|import|instanceof|int|interface|long|new|null|package|private|protected|public|record|return|static|super|switch|this|throw|throws|true|try|var|void|while)\b/],
+  prop: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|\$\{[^}\n]*\}/, /(?<=[=:]\s?)\d[\d.]*\b/, /\btrue\b|\bfalse\b/, /^[ \t]*[\w.\[\]-]+(?==|:(?:\s|$))/],
+  sh:   [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|'[^'\n]*'/, /(?!)/, /(?<=\s)-{1,2}[A-Za-z][\w.\-]*/, /^[ \t]*(?:FROM|WORKDIR|COPY|USER|EXPOSE|ENTRYPOINT|curl|java|\.\/mvnw)\b|(?<=\s)java(?= -)/],
+  sql:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /(?!)/, /\b(?:SELECT|FROM|WHERE|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|ON|CONFLICT|DO|NOTHING|BEGIN|COMMIT|FOR|SKIP|LOCKED|ORDER|INDEX|UNIQUE|AND|IN|IS|EXPLAIN|TEXT|TIMESTAMPTZ|CREATE|TABLE|PRIMARY|KEY|NOT|NULL|CHECK|GENERATED|BY|DEFAULT|AS|IDENTITY|BIGINT|VARCHAR|NUMERIC|INTEGER|UUID)\b/],
+  xml:  [/<!--[\s\S]*?-->/, /"[^"\n]*"/, /(?!)/, /(?!)/, /<\/?[\w.\-]+|\/?>/],
+  c:    [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"(?:[^"\\\n]|\\.)*"|<\w[\w\/]*\.h>/, /\b\d+\b/, /^#\w+/, /\b(?:int|char|void|return|if|else|for|while|struct|sizeof)\b/],
+  redis: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"/, /(?<=\s)\d+\b/, /(?!)/, /^[A-Z]{2,}\b/],
+  lua:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /\b(?:KEYS|ARGV)\b/, /\b(?:if|then|else|end|return|local|and|or|not)\b/],
+  txt:  [/(?:^|(?<=\s))\/\/[^\n]*/, /(?!)/, /(?!)/, /(?!)/, /(?!)/],
+  http: [/(?!)/, /"[^"\n]*"/, /\b\d+(?:\.\d+)?\b/, /\b(?:GET|POST|PUT|PATCH|DELETE)\b|HTTP\/1\.1/, /^[A-Z][A-Za-z\-]+(?=: )/],
+};
+const LRE = Object.fromEntries(Object.entries(LANG).map(([k, a]) => [k, new RegExp(a.map(r => `(${r.source})`).join("|"), "gm")]));
+function hl(src, lang) {
+  const re = LRE[lang] || LRE.java; re.lastIndex = 0;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    out += `<i class="${m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : m[4] ? "t" : "k"}">${esc(m[0])}</i>`;
+  }
+  return out + esc(src.slice(last));
+}
+// ---------- study items (drive the quiz and the flashcards) ----------
+const ITEMS = [], seen = new Set();
+function add(it) { const k = [it.ti, it.kind, it.cue, it.right].join("|"); if (!seen.has(k)) { seen.add(k); ITEMS.push(it); } }
+const QA = [];                                        // rows for the interview page
+T.forEach(t => t.s.forEach((sec, si) => sec.b.forEach(b => {
+  if (b.tb && b.tb.term) b.tb.rows.forEach(r => add({ ti: t.i, kind: b.tb.kind || "term", cue: plain(r[1]), right: plain(r[0]), front: plain(r[0]), back: plain(r[1]), k: b.tb.k || "Which one is this?" }));
+  if (b.terms) b.terms.forEach(([term, def]) => add({ ti: t.i, kind: "term", cue: plain(def), right: plain(term), front: plain(term), back: plain(def), k: "Which term is this?" }));
+  if (b.pat) add({ ti: t.i, kind: "pat", cue: plain(b.pat.use), right: b.pat.t, front: b.pat.t, back: plain(b.pat.use), k: "What would you use?" });
+  if (b.qa) b.qa.forEach(([ask, ans, lv]) => { QA.push({ ti: t.i, ask, ans, lv });
+    add({ ti: t.i, kind: "qa", cue: plain(ask), right: plain(ans), front: plain(ask), back: plain(ans), k: "Interview question" }); });
+})));
+T.forEach(t => (QUIZ[t.id] || []).forEach(([ask, right, ...wrong]) => add({ ti: t.i, kind: "mcq", cue: plain(ask), right: plain(right), wrong: wrong.map(plain), k: "Pick the best answer" })));
+const inTopic = (it, ti) => it.ti === ti;
+const count = ti => ITEMS.filter(it => it.kind !== "mcq" && inTopic(it, ti)).length;
+function qaList(rows, openQ) {
+  const w = el("div", "qas");
+  rows.forEach(([ask, ans, lv], i) => { const d = el("details", "qa", `<summary><span>${md(ask)}</span>${lv ? `<b class="lv">SDE-2</b>` : ""}</summary><p>${md(ans)}</p>`); d.open = i === openQ; w.append(d); });
+  return w;
+}
+
+// ---------- progress ----------
+let done = new Set(store.get("os-revision-done", []));
+function showProgress() {
+  const n = T.filter(t => done.has(t.id)).length, m = $("#m-rev");
+  m.querySelector("b").textContent = `${n}/${T.length}`; m.querySelector("i").style.setProperty("--w", n / T.length * 100 + "%");
+  $("#best").textContent = "🔥 best " + store.get("os-revision-best", 0);
+  $$("[data-topic]").forEach(e => e.classList.toggle("done", done.has(e.dataset.topic)));
+  $$(".hero .mark").forEach(b => { const on = done.has(b.dataset.id); b.classList.toggle("is", on); b.textContent = on ? "✓ Revised" : "Mark as revised"; });
+}
+function toggleDone(id, at) {
+  done.has(id) ? done.delete(id) : done.add(id);
+  store.set("os-revision-done", [...done]); showProgress();
+  if (done.has(id) && at) { const r = at.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, done.size === T.length ? 60 : 18); }
+}
+function burst(x, y, n = 16) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const b = el("i", "bit"); b.style.cssText = `left:${x}px;top:${y}px;background:hsl(${Math.random() * 360} 80% 58%)`;
+    document.body.append(b);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
+    b.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
+               { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 60}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
+              { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => b.remove();
+  }
+}
+
+// ---------- rendering ----------
+function codeFig(src, cap, lang) {
+  const f = el("figure", "code"), c = el("figcaption", "", esc(cap || "Java")), b = el("button", "", "Copy");
+  b.onclick = () => { const ok = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); };
+    navigator.clipboard ? navigator.clipboard.writeText(src).then(ok, () => b.textContent = "Select & copy") : (b.textContent = "Select & copy"); };
+  c.append(b); f.append(c, el("pre", "hid", hl(src, lang)));
+  return f;
+}
+function table(tb) {
+  const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
+    mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
+    : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  w.append(t); return w;
+}
+const flowFig = (steps, cap) => el("figure", "flow", `<ol>${steps.map(x => `<li><span>${md(x)}</span></li>`).join("")}</ol>` + (cap ? `<figcaption>${md(cap)}</figcaption>` : ""));
+const sayFig = b => el("figure", "say" + (b.bad ? " bad" : ""), `<figcaption>${esc(b.cap || (b.bad ? "Weak answer" : "Sample answer"))}</figcaption><blockquote class="hid">${md(b.say)}</blockquote>`);
+function block(b) {
+  if (b.flow) return flowFig(b.flow, b.cap);
+  if (b.say) return sayFig(b);
+  if (b.p) return el("p", "", md(b.p));
+  if (b.note) return el("p", "note", md(b.note));
+  if (b.sub) return el("h4", "", md(b.sub));
+  if (b.ul) return el("ul", "", b.ul.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.ol) return el("ol", "", b.ol.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.code) return codeFig(b.code, b.cap, b.l);
+  if (b.qa) return qaList(b.qa, openQ);
+  if (b.tb) return table(b.tb);
+  if (b.terms) return el("dl", "terms", b.terms.map(([k, v]) => `<dt>${md(k)}</dt><dd><span class="hid">${md(v)}</span></dd>`).join(""));
+  if (b.pat) {
+    const p = b.pat, a = el("article", "pat");
+    a.append(el("h4", "", esc(p.t) + (p.for ? `<small>${esc(p.for)}</small>` : "")));
+    if (p.p) a.append(el("p", "", md(p.p)));
+    if (p.use) a.append(el("p", "use", `<b>Use case</b><span class="hid">${md(p.use)}</span>`));
+    if (p.ol) a.append(el("ol", "", p.ol.map(x => `<li>${md(x)}</li>`).join("")));
+    if (p.code) a.append(codeFig(p.code, p.cap, p.l));
+    return a;
+  }
+  return el("div");
+}
+const CREDIT = `<p class="credit">Designed by Priyanshu Chouhan</p><p class="credit" style="margin-top:8px;font-size:12px">This page uses Google Analytics and Microsoft Clarity to see how it is used. <button type="button" data-analytics-choices style="padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer">Analytics choices</button></p>`;
+
+function renderSide(cur) {
+  side.innerHTML = `<a href="#" class="plain${cur === "home" ? " on" : ""}"><span class="no">▦</span>All topics</a>
+    <a href="#topic-map" class="plain${cur === "topic-map" ? " on" : ""}"><span class="no">→</span>Topic map</a>
+    <a href="#interview" class="plain${cur === "interview" ? " on" : ""}"><span class="no">Q</span>Interview Q&amp;A</a><hr>` +
+    T.map(t => `${t.g ? `<p class="lbl">${t.g}</p>` : ""}<a href="#${t.id}" class="hue${cur === t.id ? " on" : ""}" style="--h:${t.h}" data-topic="${t.id}">
+      <span class="no">${String(t.i + 1).padStart(2, "0")}</span>${esc(t.t)}<span class="tk">✓</span></a>`).join("");
+  const on = $("a.on", side); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+}
+function renderHome() {
+  const w = el("div", "wrap"); w.style.maxWidth = "1100px";
+  w.append(el("p", "tip", "Pick a topic to revise it, then answer its interview questions out loud before opening them. Tick the circle once the topic sticks. <b>Hide answers</b> blurs every definition and code block so you can test yourself first. Questions tagged <b>SDE-2</b> go deeper: for SDE-1, know the others first. In the code, <b>// →</b> shows what a line prints."),
+    Object.assign(el("a", "btn jump", `${QA.length} interview questions →`), { href: "#interview" }));
+  const g = el("div", "grid");
+  T.forEach(t => {
+    const a = el("a", "tile hue"); a.href = "#" + t.id; a.dataset.topic = t.id; a.style.cssText = `--h:${t.h};--i:${t.i}`;
+    a.innerHTML = `<span class="no">${String(t.i + 1).padStart(2, "0")}</span><span class="t">${esc(t.t)}</span>
+      <span class="gist">${esc(t.gist)}</span><span class="meta">${count(t.i)} cards</span>`;
+    const tk = el("button", "tick", "✓"); tk.title = "Mark as revised"; tk.setAttribute("aria-label", `Mark ${t.t} as revised`);
+    tk.onclick = e => { e.preventDefault(); e.stopPropagation(); toggleDone(t.id, tk); };
+    a.append(tk); g.append(a);
+  });
+  w.append(g); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+let spy = null, openQ = -1;
+function renderTopic(t, jump) {
+  const w = el("div", "wrap");
+  w.append(Object.assign(el("a", "back", "← All topics"), { href: "#" }));
+  const hero = el("section", "hero");
+  hero.innerHTML = `<div class="txt"><div class="no">Topic ${String(t.i + 1).padStart(2, "0")} of ${T.length}</div><h2>${esc(t.t)}</h2><p>${esc(t.gist)}</p></div>
+    <div class="acts"><button class="btn mark" data-id="${t.id}"></button>${count(t.i) ? `<button class="btn" data-go="quiz">▶ Quiz</button><button class="btn" data-go="cards">Flashcards</button>` : ""}</div>`;
+  hero.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    b.dataset.go === "quiz" ? openGame() : b.dataset.go === "cards" ? openCards() : toggleDone(t.id, b); };
+  w.append(hero);
+  const chips = el("div", "chips"); w.append(chips);
+  t.s.forEach((sec, si) => {
+    const s = el("section", "sec"); s.id = "s-" + si;
+    s.append(el("h3", "", `<span>${si + 1}</span>${esc(sec.h)}`));
+    sec.b.forEach(b => s.append(block(b)));
+    w.append(s);
+    const c = el("button", "", esc(sec.h)); c.onclick = () => s.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    chips.append(c);
+  });
+  const prev = T[t.i - 1], next = T[t.i + 1], nav = el("div", "nav2");
+  nav.innerHTML = (prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.t)}</a>` : "<span style='flex:1'></span>") +
+                  (next ? `<a class="next" href="#${next.id}"><small>Next →</small>${esc(next.t)}</a>` : `<a class="next" href="#"><small>Done →</small>All topics</a>`);
+  w.append(nav); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = "hue"; stage.style.setProperty("--h", t.h); stage.scrollTop = 0;
+  spy = () => { const top = stage.getBoundingClientRect().top + 70; let on = 0;
+    $$(".sec", w).forEach((s, i) => { if (s.getBoundingClientRect().top <= top) on = i; });
+    if (chips.children[on].classList.contains("on")) return;
+    [...chips.children].forEach((c, i) => c.classList.toggle("on", i === on));
+    chips.scrollLeft = chips.children[on].offsetLeft - 40; };
+  spy();
+  if (jump != null) { const s = $("#s-" + jump, w); if (s) { s.scrollIntoView({ block: "start" }); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 1400); } }
+}
+stage.addEventListener("scroll", () => spy && spy(), { passive: true });
+
+const GUIDES = { dsa: "DSA", sql: "SQL", "spring-boot": "Spring Boot", hld: "HLD", lld: "LLD", java: "Java", os: "Operating Systems", networks: "Networks", dbms: "DBMS", hr: "HR", microservices: "Microservices", testing: "Testing" };
+let only = "all";
+function renderMap() {
+  const w = el("div", "wrap"), n = [0, 0];
+  const secs = MAP.map(([cat, o], i) => {
+    const rows = Object.entries(o).map(([k, v]) => { const [g, id] = k.split("#"), names = v.split("|"); n[id ? 1 : 0] += names.length;
+      const t = id ? null : T.find(x => x.id === g);
+      return { ext: !!id, names, href: id ? `../${g}-quick-revision/#${id}` : "#" + g, to: id ? GUIDES[g] + ": " + TITLES[k] : t.t }; })
+      .filter(x => only === "all" || x.ext === (only === "other"));
+    if (!rows.length) return null;
+    const s = el("section", "sec hue", `<h3><span>${i + 1}</span>${esc(cat)}</h3>`); s.style.setProperty("--h", (212 + i * 47) % 360);
+    s.append(el("dl", "terms map", rows.map(x => `<dt><a href="${x.href}"${x.ext ? ' class="ext"' : ""}>${esc(x.to)}${x.ext ? " ↗" : ""}</a></dt><dd>${x.names.map(esc).join(", ")}</dd>`).join("")));
+    return s;
+  }).filter(Boolean);
+  w.append(el("h2", "view", "Topic map"), el("p", "tip", `${n[0] + n[1]} topics for an operating systems round. <b>${n[0]}</b> are explained in this guide. The other <b>${n[1]}</b> are already in a sister guide, so they are linked and not repeated here.`));
+  const f = el("div", "filter");
+  [["all", "All"], ["here", "In this guide"], ["other", "In other guides"]].forEach(([k, label]) => { const b = el("button", k === only ? "on" : "", label); b.onclick = () => { only = k; renderMap(); }; f.append(b); });
+  w.append(f, ...secs);
+  const keep = stage.dataset.view === "topic-map" ? stage.scrollTop : 0;
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = keep;
+}
+let level = "all";
+function renderInterview() {
+  const w = el("div", "wrap");
+  w.append(el("h2", "view", "Interview questions"), el("p", "tip", `${QA.length} questions. Say your answer out loud first, then tap to compare.`));
+  const lv = { all: x => true, one: x => !x.lv, two: x => x.lv }, f = el("div", "filter");
+  [["all", "All"], ["one", "SDE-1"], ["two", "SDE-2"]].forEach(([k, label]) => { const b = el("button", k === level ? "on" : "", `${label} ${QA.filter(lv[k]).length}`); b.onclick = () => { level = k; renderInterview(); }; f.append(b); });
+  w.append(f);
+  T.forEach(t => {
+    const rows = QA.filter(x => x.ti === t.i && lv[level](x)); if (!rows.length) return;
+    const s = el("section", "sec hue", `<h3><span>${t.i + 1}</span><a href="#${t.id}">${esc(t.t)}</a></h3>`); s.style.setProperty("--h", t.h);
+    s.append(qaList(rows.map(x => [x.ask, x.ans, x.lv]))); w.append(s);
+  });
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- search ----------
+const INDEX = [];
+T.forEach(t => t.s.forEach((sec, si) => {
+  const put = (s, qi) => INDEX.push({ ti: t.i, si, qi, text: plain(s) });
+  put(sec.h);
+  sec.b.forEach(b => {
+    if (b.p) put(b.p); if (b.note) put(b.note); if (b.say) put(b.say); if (b.flow) put(b.flow.join(" → ")); if (b.sub) put(b.sub);
+    (b.ul || b.ol || []).forEach(x => put(x));
+    if (b.terms) b.terms.forEach(([k, v]) => put(k + ": " + v));
+    if (b.tb) b.tb.rows.forEach(r => put(r.join("  ·  ")));
+    if (b.pat) { put(b.pat.t + (b.pat.for ? " (" + b.pat.for + ")" : "") + (b.pat.p ? ": " + b.pat.p : "")); if (b.pat.use) put("Use case: " + b.pat.use); (b.pat.ol || []).forEach(x => put(x)); }
+    if (b.qa) b.qa.forEach(([k, v], i) => put(k + " " + v, i));
+  });
+}));
+function renderSearch(term) {
+  const w = el("div", "wrap"), low = term.toLowerCase();
+  const hits = INDEX.filter(x => x.text.toLowerCase().includes(low));
+  w.append(el("h2", "view", `${hits.length} match${hits.length === 1 ? "" : "es"}`),
+           el("p", "tip", hits.length ? "Tap a result to jump to that section." : "Nothing matches that search. Try a shorter word."));
+  hits.slice(0, 80).forEach(x => {
+    const t = T[x.ti], i = x.text.toLowerCase().indexOf(low), from = Math.max(0, i - 60);
+    const snip = (from ? "…" : "") + esc(x.text.slice(from, i)) + "<mark>" + esc(x.text.slice(i, i + term.length)) + "</mark>" + esc(x.text.slice(i + term.length, i + term.length + 120));
+    const b = el("button", "hit hue", `<small>${esc(t.t)} · ${esc(t.s[x.si].h)}</small>${snip}`); b.style.setProperty("--h", t.h);
+    b.onclick = () => { q.value = ""; pending = x.si; openQ = x.qi ?? -1; location.hash === "#" + t.id ? route() : (location.hash = t.id); };
+    w.append(b);
+  });
+  if (hits.length > 80) w.append(el("p", "tip", `Showing the first 80 of ${hits.length}.`));
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- routing ----------
+let pending = null, current = null;
+const VIEWS = { "topic-map": renderMap, interview: renderInterview };
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)), t = T.find(x => x.id === id), term = q.value.trim();
+  spy = null;
+  const view = term ? "search" : t ? t.id : VIEWS[id] ? id : "home";
+  if (view === "search") renderSearch(term); else if (t) renderTopic(t, pending); else (VIEWS[view] || renderHome)();
+  stage.dataset.view = view; pending = null; openQ = -1; current = t || null;
+  renderSide(term ? "" : view); showProgress();
+  $("#t-home").classList.toggle("on", view !== "topic-map"); $("#t-bigo").classList.toggle("on", view === "topic-map");
+  $("#bigo").classList.toggle("on", view === "topic-map"); $("#iq").classList.toggle("on", view === "interview");
+  if (t) store.set("os-revision-last", t.id);
+}
+addEventListener("hashchange", route);
+q.addEventListener("input", route);
+$("#brand").onclick = () => { q.value = ""; location.hash ? (location.hash = "") : route(); };
+[["#bigo", "topic-map"], ["#iq", "interview"]].forEach(([b, v]) => $(b).onclick = () => { q.value = ""; location.hash = location.hash === "#" + v ? "" : v; });
+
+// ---------- hide answers ----------
+function setRecall(on) {
+  document.body.classList.toggle("recall", on);
+  $$(".hid.shown").forEach(e => e.classList.remove("shown"));
+  $("#recall").classList.toggle("on", on); $("#recall").textContent = on ? "Show answers" : "Hide answers";
+  const t = $("#t-hide"); t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.querySelector("span").textContent = on ? "Show" : "Hide";
+}
+$("#recall").onclick = () => setRecall(!document.body.classList.contains("recall"));
+stage.addEventListener("click", e => { if (!document.body.classList.contains("recall")) return;
+  const h = e.target.closest(".hid:not(.shown)"); if (h) h.classList.add("shown"); });
+
+// ---------- theme ----------
+root.dataset.theme = store.get("os-revision-theme", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set("os-revision-theme", root.dataset.theme); };
+
+// ---------- quiz ----------
+const game = $("#game"), gBody = $("#g-body"), gTopic = $("#g-topic"), cards = $("#cards"), cBody = $("#c-body"), cTopic = $("#c-topic");
+const topicOpts = `<option value="-1">All topics</option>` + T.filter(t => count(t.i)).map(t => `<option value="${t.i}">${String(t.i + 1).padStart(2, "0")} · ${esc(t.t)}</option>`).join("");
+gTopic.innerHTML = cTopic.innerHTML = topicOpts;
+cTopic.insertAdjacentHTML("afterbegin", `<option value="-2">Interview questions only</option>`);
+const poolFor = sel => ITEMS.filter(it => sel === -2 ? it.kind === "qa" : sel < 0 || inTopic(it, sel));
+const ROUND = 10;
+let G = null;
+function startGame() {
+  const pool = shuffle(poolFor(+gTopic.value).filter(it => it.kind !== "qa"));
+  G = { list: pool.slice(0, Math.min(ROUND, pool.length)), i: 0, score: 0, streak: 0, locked: false };
+  ask();
+}
+function options(it) {
+  if (it.wrong) return shuffle([it.right, ...it.wrong]);
+  const same = k => k.toLowerCase() === it.right.toLowerCase();
+  const uniq = list => [...new Set(list.map(x => x.right))].filter(k => !same(k));
+  let near = uniq(ITEMS.filter(x => x.kind === it.kind && x.ti === it.ti));
+  const far = uniq(ITEMS.filter(x => x.kind === it.kind)).filter(k => !near.includes(k));
+  const wrong = [...new Set([...shuffle(near), ...shuffle(far), ...shuffle(uniq(ITEMS.filter(x => x.ti === it.ti && x.kind !== "qa")))])].slice(0, 3);
+  return shuffle([it.right, ...wrong]);
+}
+function ask() {
+  const it = G.list[G.i]; G.locked = false;
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  $("#g-bar").style.setProperty("--w", G.i / G.list.length * 100 + "%");
+  gBody.innerHTML = `<p class="g-kicker">${esc(it.k)} · ${esc(T[it.ti].t)}</p><p class="g-cue${it.cue.length > 70 ? " long" : ""}">${esc(it.cue)}</p><div class="g-opts"></div><div class="g-foot"><p></p></div>`;
+  options(it).forEach((o, i) => { const b = el("button", "", `<kbd>${i + 1}</kbd><span class="q-${it.kind}">${esc(o)}</span>`); b.style.setProperty("--i", i);
+    b.onclick = () => answer(b, o, it); $(".g-opts", gBody).append(b); });
+}
+function answer(btn, o, it) {
+  if (G.locked) return; G.locked = true;
+  const ok = o === it.right; $$(".g-opts button", gBody).forEach(b => { b.disabled = true; if (b.querySelector("span").textContent === it.right) b.classList.add("right"); });
+  if (ok) { G.score++; G.streak++; const r = btn.getBoundingClientRect(); burst(r.left + 40, r.top + r.height / 2, 10);
+            if (G.streak > store.get("os-revision-best", 0)) { store.set("os-revision-best", G.streak); showProgress(); } }
+  else { btn.classList.add("wrong"); G.streak = 0; }
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  const foot = $(".g-foot", gBody); foot.querySelector("p").innerHTML = ok ? "<b>Correct.</b>" : `The answer is <b>${esc(it.right)}</b>.`;
+  const next = el("button", "btn primary", G.i + 1 < G.list.length ? "Next →" : "See result"); next.onclick = step; foot.append(next); next.focus();
+}
+function step() { ++G.i < G.list.length ? ask() : finish(); }
+function finish() {
+  $("#g-bar").style.setProperty("--w", "100%");
+  const pct = G.score / G.list.length, msg = pct === 1 ? "Perfect round." : pct >= .8 ? "Strong recall." : pct >= .5 ? "Getting there. Revise and retry." : "Read the topic once more, then retry.";
+  gBody.innerHTML = `<div class="g-end"><p class="g-kicker">Round complete</p><div class="big">${G.score}/${G.list.length}</div><p>${msg}</p><button class="btn primary">Play again</button></div>`;
+  $("button", gBody).onclick = startGame;
+  if (pct >= .8) { const r = game.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 40); }
+}
+function openGame() { gTopic.value = current && count(current.i) ? current.i : -1; startGame(); game.showModal(); }
+gTopic.onchange = startGame;
+$("#play").onclick = openGame; $("#g-close").onclick = () => game.close();
+
+// ---------- flashcards ----------
+let C = null;
+function startCards() {
+  const list = shuffle(poolFor(+cTopic.value).filter(it => it.kind !== "mcq"));
+  C = { queue: list, total: list.length, known: 0, busy: false }; showCard();
+}
+function showCard() {
+  $("#c-count").textContent = `${C.known}/${C.total}`; $("#c-bar").style.setProperty("--w", C.total ? C.known / C.total * 100 + "%" : "0%");
+  const it = C.queue[0];
+  if (!it) { cBody.innerHTML = `<div class="g-end"><p class="g-kicker">Deck complete</p><div class="big">${C.known}/${C.total}</div><p>Every card sorted into “got it”.</p><button class="btn primary">Go again</button></div>`;
+             $("button", cBody).onclick = startCards; const r = cards.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 30); return; }
+  const kick = it.kind === "qa" ? it.k : it.kind === "pat" ? "When do you use it?" : "Define";
+  cBody.innerHTML = `<button class="fc" aria-label="Flip card"><div class="fc-in">
+      <div class="fc-face"><small>${esc(kick)} · ${esc(T[it.ti].t)}</small><b class="${it.front.length > 70 ? "long" : ""}">${esc(it.front)}</b><small>tap to flip</small></div>
+      <div class="fc-face rear"><small>Answer</small><b class="q-${it.kind}${it.back.length > 40 ? " long" : ""}">${esc(it.back)}</b><small>${esc(it.front)}</small></div></div></button>
+    <div class="fc-acts"><button class="btn again">← Again</button><button class="btn got">Got it →</button></div>
+    <p class="fc-tip">Tap the card to flip. Swipe right if you knew it, left to see it again.</p>`;
+  const fc = $(".fc", cBody); let sx = null, dx = 0;
+  $(".again", cBody).onclick = () => rate(false); $(".got", cBody).onclick = () => rate(true);
+  fc.onpointerdown = e => { sx = e.clientX; dx = 0; fc.setPointerCapture && fc.setPointerCapture(e.pointerId); };
+  fc.onpointermove = e => { if (sx == null) return; dx = e.clientX - sx; fc.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; fc.style.opacity = 1 - Math.min(Math.abs(dx) / 320, .6); };
+  fc.onpointerup = fc.onpointercancel = () => { if (sx == null) return; const d = dx; sx = null; fc.style.transform = ""; fc.style.opacity = "";
+    Math.abs(d) > 70 ? rate(d > 0) : Math.abs(d) <= 8 && flip(); };
+}
+function flip() { const fc = $(".fc", cBody); if (!fc) return; fc.classList.toggle("flip"); fc.classList.remove("turn"); void fc.offsetWidth; fc.classList.add("turn"); }
+function rate(knew) {
+  if (C.busy || !C.queue.length) return; C.busy = true;
+  const it = C.queue.shift(); knew ? C.known++ : C.queue.push(it);
+  const fc = $(".fc", cBody); fc.style.transition = "transform .22s, opacity .22s"; fc.style.transform = `translateX(${knew ? 260 : -260}px) rotate(${knew ? 12 : -12}deg)`; fc.style.opacity = 0;
+  setTimeout(() => { C.busy = false; showCard(); }, calm ? 0 : 230);
+}
+function openCards() { cTopic.value = current && count(current.i) ? current.i : -1; startCards(); cards.showModal(); }
+cTopic.onchange = startCards;
+$("#flash").onclick = openCards; $("#c-close").onclick = () => cards.close();
+
+// ---------- bottom tabs (phones) ----------
+$("#t-home").onclick = () => $("#brand").click();
+$("#t-bigo").onclick = () => { q.value = ""; location.hash === "#topic-map" ? route() : (location.hash = "topic-map"); };
+$("#t-cards").onclick = openCards; $("#t-quiz").onclick = openGame; $("#t-hide").onclick = () => $("#recall").click();
+
+// ---------- keys ----------
+addEventListener("keydown", e => {
+  const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if (game.open) { if (!typing && /^[1-4]$/.test(e.key)) { const b = $$(".g-opts button", gBody)[e.key - 1]; if (b && !b.disabled) b.click(); } return; }
+  if (cards.open) { if (typing) return;
+    if (e.key === "ArrowRight") rate(true); else if (e.key === "ArrowLeft") rate(false); else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } return; }
+  if (e.key === "/" && !typing) { e.preventDefault(); q.focus(); }
+  else if (e.key === "Escape" && e.target === q) { q.value = ""; route(); q.blur(); }
+  else if (!typing && current && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const n = T[current.i + (e.key === "ArrowRight" ? 1 : -1)]; if (n) location.hash = n.id; }
+});
+route();
+</script>
+</body>
+</html>
