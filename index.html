@@ -338,20 +338,16 @@
     .chips { top: -14px; }
     .sec { padding: 14px 14px 16px; border-radius: 14px; }
     .code pre { font-size: 12px; padding: 12px; }
-    dl.terms { grid-template-columns: 1fr; }
-    dl.terms dd { border-top: 0; padding-top: 0; }
-    dl.terms dt { background: none; padding-bottom: 2px; }
-    dl.terms dt:first-of-type + dd { border-top: 0; }
-    /* wide tables turn into stacked rows */
-    table.stack thead { display: none; }
-    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
-    table.stack tr:first-child { border-top: 0; }
-    table.stack td { padding: 0; border: 0; }
-    table.stack td:first-child { flex: 1 1 50%; order: 1; }
-    table.stack td.cxc { flex: none; order: 2; }
-    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
-    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
-    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    dl.terms { grid-template-columns: minmax(92px, 36%) 1fr; font-size: 14px; }
+    dl.terms dt, dl.terms dd { padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+    /* tables stay tables: the header is always shown, the first column stays in view and wide ones scroll sideways */
+    .tbl { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    table.stack { min-width: calc(92px + (var(--n, 2) - 1) * 95px); font-size: 13.5px; }
+    table.stack th { white-space: normal; vertical-align: bottom; letter-spacing: .03em; }
+    table.stack th, table.stack td { padding: 8px 9px; } table.stack td { vertical-align: top; }
+    table.stack td code { max-width: 220px; word-break: normal; overflow-wrap: break-word; }
+    table.stack th:first-child, table.stack td:first-child { position: sticky; left: 0; z-index: 1; max-width: min(136px, 36vw); overflow-wrap: break-word; box-shadow: inset -1px 0 var(--line); }
+    table.stack td:first-child { background: var(--paper); } table.stack td:first-child code { max-width: min(118px, calc(36vw - 18px)); }
     .bo td:last-child { white-space: normal; }
     .nav2 a { padding: 10px 12px; font-size: 13.5px; }
     .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
@@ -667,12 +663,17 @@ int main(void) {
     printf("parent: child ended with %d\\n", WEXITSTATUS(status));
     return 0;
 }` },
-    { ul: ["`fork` makes a copy of the process. The memory is **copy-on-write**: pages are shared until someone writes.", "`exec` replaces the current program with another one. The PID stays the same.", "A shell does both: fork a child, then exec your command in it."] } ] },
+    { tb: { hd: ["", "fork", "exec"], rows: [
+      ["What it does", "Makes a copy of the process", "Replaces the current program with another one"],
+      ["PID", "The child gets a new one", "Stays the same"],
+      ["Memory", "**Copy-on-write**: pages are shared until someone writes", "The new program’s own"],
+      ["Returns", "Twice: in the parent and in the child", "Only if it failed"] ] } },
+    { p: "A shell does both: fork a child, then exec your command in it." } ] },
   { h: "Unusual processes", b: [
-    { terms: [
-      ["Zombie", "Has ended, but its parent has not read the exit code yet. Uses only a table entry."],
-      ["Orphan", "Still running after its parent ended. PID 1 adopts it."],
-      ["Daemon", "Runs in the background with no terminal, such as `sshd`."] ] },
+    { tb: { term: true, hd: ["Process", "State", "Parent"], rows: [
+      ["Zombie", "Has ended. Uses only a table entry.", "Has not read the exit code yet"],
+      ["Orphan", "Still running after its parent ended.", "PID 1 adopts it"],
+      ["Daemon", "Runs in the background with no terminal, such as `sshd`.", "Usually PID 1"] ] } },
     { note: "You cannot `kill` a zombie, because it is already dead. Fix or stop its **parent**." } ] },
   { h: "Interview questions", b: [ { qa: [
     ["Process vs program?", "A program is a file. A process is a running copy of it, with memory and resources."],
@@ -961,9 +962,10 @@ System.out.println(Math.round(avg));       // → 103` } ] },
       ["Follows", "The hardware", "The program: code, data, stack"],
       ["Waste", "Internal", "External"],
       ["Used today", "Yes, everywhere", "Hardly, only in small traces"] ] } },
+    { tb: { term: true, hd: ["Fragmentation", "Where the waste is", "Example"], rows: [
+      ["Internal fragmentation", "Unused room inside a block you were given.", "Ask for 5 KB, get 8 KB"],
+      ["External fragmentation", "Enough free memory in total, but in pieces too small to use.", "Three free gaps of 4 KB, and you need 10 KB in one piece"] ] } },
     { terms: [
-      ["Internal fragmentation", "Unused room inside a block you were given. Ask for 5 KB, get 8 KB."],
-      ["External fragmentation", "Enough free memory in total, but in pieces too small to use."],
       ["Compaction", "Moving blocks together to make one big free area."] ] } ] },
   { h: "Big page tables", b: [
     { p: "A flat table for a 64-bit address would be enormous. So the table is a **tree** (four levels on most x86-64 machines), and empty branches are not stored. **Huge pages** (2 MB) mean fewer entries and fewer TLB misses, which databases like." } ] },
@@ -1344,7 +1346,7 @@ function codeFig(src, cap, lang) {
 }
 function table(tb) {
   const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
-  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : ""); t.style.setProperty("--n", tb.hd.length);
   t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
     mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
     : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
